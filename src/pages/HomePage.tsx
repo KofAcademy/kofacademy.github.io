@@ -33,7 +33,7 @@ const DEMO_FILES = [
 
 export function HomePage() {
   const { locale, messages } = useLocale();
-  const { engine, snapshot } = usePlatform();
+  const { engine, snapshot, localRuntime } = usePlatform();
 
   const [demoIdx, setDemoIdx] = useState(0);
   const [demoRunning, setDemoRunning] = useState(false);
@@ -77,6 +77,7 @@ export function HomePage() {
       syllabusTitle: 'Mapa dos 16 módulos',
       syllabusLead: 'Da sintaxe básica até SQLite, servidores HTTP, testes unitários e DevOps.',
       nextBadge: 'Próxima',
+      demoTabsLabel: 'Exemplos Kof',
     },
     en: {
       folio: 'Complete Kof Course — 16 modules, 85 readings, 5 projects',
@@ -92,6 +93,7 @@ export function HomePage() {
       syllabusTitle: 'All 16 modules',
       syllabusLead: 'From syntax basics to SQLite, HTTP servers, unit testing, and DevOps.',
       nextBadge: 'Up next',
+      demoTabsLabel: 'Kof examples',
     },
     es: {
       folio: 'Curso Completo de Kof — 16 módulos, 85 lecturas, 5 proyectos',
@@ -107,6 +109,7 @@ export function HomePage() {
       syllabusTitle: 'Mapa de los 16 módulos',
       syllabusLead: 'Desde la sintaxis básica hasta SQLite, servidores HTTP, pruebas y DevOps.',
       nextBadge: 'Siguiente',
+      demoTabsLabel: 'Ejemplos de Kof',
     },
   }[locale];
 
@@ -243,7 +246,7 @@ export function HomePage() {
         {/* Live runnable Kof workbench instrument */}
         <div className="min-w-0 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--bench-rule)] bg-[var(--bench-bg)] text-[var(--bench-ink)]">
           <div className="flex items-center justify-between gap-2 border-b border-[var(--bench-rule)] bg-[var(--bench-bar)] px-2">
-            <div role="tablist" aria-label="Exemplos Kof" className="flex min-w-0 items-stretch overflow-x-auto">
+            <div role="tablist" aria-label={copy.demoTabsLabel} className="flex min-w-0 items-stretch overflow-x-auto">
               {DEMO_FILES.map((file, idx) => {
                 const active = idx === demoIdx;
                 return (
@@ -314,7 +317,7 @@ export function HomePage() {
 
           <div className="flex items-center justify-between border-t border-[var(--bench-rule)] px-5 py-2.5 text-xs">
             <span className="font-mono text-[11px] text-[var(--bench-muted)]">
-              Web Worker · 5s max
+              {localRuntime ? `${localRuntime.compiler} · local` : 'Web Worker · 5s max'}
             </span>
             <Link
               to={`/lab?sample=${activeDemo.sampleIndex}`}

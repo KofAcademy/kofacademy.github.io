@@ -56,7 +56,7 @@ export function LabPage() {
       freeOption: 'Rascunho livre (scratchpad)',
       goToLesson: 'Ir para a aula',
       runtimeWebNote:
-        'Executando via interpretador KofLang em Web Worker no navegador (limite de 5s). Sem acesso a arquivos locais, SQLite ou servidores — para o compilador completo, conecte o servidor local em Kof (Fase 4).',
+        'Executando via interpretador KofLang em Web Worker no navegador (limite de 5s). Sem acesso a arquivos locais, SQLite ou servidores — para o compilador completo, inicie o servidor local em Kof (npm run kof:local).',
       runtimeLocalNote:
         'Conectado ao servidor local escrito em Kof (127.0.0.1) com acesso ao compilador Kof real.',
     },
@@ -66,7 +66,7 @@ export function LabPage() {
       freeOption: 'Free scratchpad',
       goToLesson: 'Open lesson',
       runtimeWebNote:
-        'Running via the KofLang interpreter inside a browser Web Worker (5s limit). No local file, SQLite, or HTTP server access — connect the local Kof server (Phase 4) for the full compiler.',
+        'Running via the KofLang interpreter inside a browser Web Worker (5s limit). No local file, SQLite, or HTTP server access — start the local Kof server (npm run kof:local) for the full compiler.',
       runtimeLocalNote:
         'Connected to the local Kof server (127.0.0.1) running the real Kof compiler.',
     },
@@ -76,7 +76,7 @@ export function LabPage() {
       freeOption: 'Borrador libre (scratchpad)',
       goToLesson: 'Ir a la lección',
       runtimeWebNote:
-        'Ejecutando mediante el intérprete de KofLang en un Web Worker del navegador (límite de 5s). Sin acceso a archivos locales, SQLite ni servidores — conecta el servidor local en Kof (Fase 4) para el compilador completo.',
+        'Ejecutando mediante el intérprete de KofLang en un Web Worker del navegador (límite de 5s). Sin acceso a archivos locales, SQLite ni servidores — inicia el servidor local en Kof (npm run kof:local) para usar el compilador completo.',
       runtimeLocalNote:
         'Conectado al servidor local escrito en Kof (127.0.0.1) con el compilador Kof real.',
     },

@@ -1,6 +1,9 @@
 # Kof Academy
 
+**Português** · [English](README.en.md) · [Español](README.es.md)
+
 Portal comunitário independente e plataforma interativa de estudos para a linguagem de programação **Kof**.
+Acesse online em **[kofacademy.github.io](https://kofacademy.github.io/)** ou rode localmente com o compilador Kof real.
 
 ## Recursos
 
@@ -53,6 +56,6 @@ No repositório do GitHub, basta ativar **Settings → Pages → Build and deplo
 
 ## Créditos e licenças
 
-- **Portal Kof Academy:** projeto comunitário independente mantido por Enrikenobi, sem vínculo oficial com a equipe KofLang.
+- **Portal Kof Academy:** projeto comunitário independente mantido por Enrikenobi, sem vínculo oficial com a equipe KofLang. O código-fonte do portal web e do servidor local (`server/academy.kf`) é distribuído sob a [Licença MIT](LICENSE).
 - **Curso Completo de Kof:** material original de [Luna (`@lunalully`)](https://github.com/lunalully/curso-completo-de-kof) e colaboradores.
 - **Linguagem Kof:** criada por **Melissa Santos** e desenvolvida pela equipe [KofLang / Kof4j](https://github.com/KofLang/Kof4j) (compilador sob GPLv3; logo original sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).

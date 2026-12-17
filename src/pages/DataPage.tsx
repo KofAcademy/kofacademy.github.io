@@ -28,7 +28,7 @@ export function DataPage() {
       favoritesLabel: 'Favoritos',
       runtimeHeading: 'Motor de execução Kof',
       runtimeWebDesc:
-        'Executando via Web Worker no navegador (limite de 5s). Ao rodar o servidor local escrito em Kof (Fase 4), a plataforma usa o compilador Kof real e SQLite via kof.db em 127.0.0.1.',
+        'Executando via Web Worker no navegador (limite de 5s). Ao rodar o servidor local escrito em Kof (npm run kof:local), a plataforma usa o compilador Kof real e SQLite via kof.db em 127.0.0.1.',
       runtimeLocalDesc: 'Conectado ao servidor local escrito em Kof (127.0.0.1).',
       dangerHeading: 'Limpar dados locais',
       dangerBody:
@@ -53,7 +53,7 @@ export function DataPage() {
       favoritesLabel: 'Favorites',
       runtimeHeading: 'Kof execution engine',
       runtimeWebDesc:
-        'Running via the browser Web Worker engine (5s limit). When running the local Kof server (Phase 4), the platform switches to the real Kof compiler and local SQLite via kof.db on 127.0.0.1.',
+        'Running via the browser Web Worker engine (5s limit). When running the local Kof server (npm run kof:local), the platform switches to the real Kof compiler and local SQLite via kof.db on 127.0.0.1.',
       runtimeLocalDesc: 'Connected to the local Kof server (127.0.0.1).',
       dangerHeading: 'Clear local data',
       dangerBody:
@@ -79,7 +79,7 @@ export function DataPage() {
       favoritesLabel: 'Favoritos',
       runtimeHeading: 'Motor de ejecución Kof',
       runtimeWebDesc:
-        'Ejecutando vía Web Worker en el navegador (límite de 5s). Al iniciar el servidor local escrito en Kof (Fase 4), la plataforma usa el compilador Kof real y SQLite vía kof.db en 127.0.0.1.',
+        'Ejecutando mediante Web Worker en el navegador (límite de 5s). Al iniciar el servidor local escrito en Kof (npm run kof:local), la plataforma usa el compilador Kof real y SQLite vía kof.db en 127.0.0.1.',
       runtimeLocalDesc: 'Conectado al servidor local escrito en Kof (127.0.0.1).',
       dangerHeading: 'Borrar datos locales',
       dangerBody:
