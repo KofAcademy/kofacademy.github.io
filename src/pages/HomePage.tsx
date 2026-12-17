@@ -142,9 +142,9 @@ export function HomePage() {
   };
 
   return (
-    <div className="space-y-16">
+    <div className="space-y-12 md:space-y-16">
       {/* Band 1: Open editorial opening + live executable Kof bench */}
-      <section className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start">
+      <section className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-start xl:gap-14">
         <div className="min-w-0 space-y-6">
           <p className="m-0 border-b border-[var(--rule)] pb-3 text-xs font-medium text-[var(--ink-muted)]">
             {isReturning
@@ -183,11 +183,13 @@ export function HomePage() {
 
           {/* Hairline-divided figures directly on paper — no floating stat cards */}
           <dl className="m-0 grid grid-cols-3 border-t border-[var(--rule)] pt-5">
-            <div className="pr-4 sm:pr-6">
-              <dt className="text-xs text-[var(--ink-muted)]">{messages.home.lessonsLabel}</dt>
-              <dd className="tabular-nums m-0 mt-1 mb-2 text-xl font-bold text-[var(--ink)] sm:text-2xl">
+            <div className="pr-2.5 sm:pr-6">
+              <dt className="truncate text-[11px] text-[var(--ink-muted)] sm:text-xs">
+                {messages.home.lessonsLabel}
+              </dt>
+              <dd className="tabular-nums m-0 mt-1 mb-2 text-lg font-bold text-[var(--ink)] sm:text-2xl">
                 {completedCourseCount}
-                <span className="text-sm font-normal text-[var(--ink-muted)]">
+                <span className="text-xs font-normal text-[var(--ink-muted)] sm:text-sm">
                   /{allCourseLessons.length}
                 </span>
               </dd>
@@ -199,11 +201,13 @@ export function HomePage() {
               />
             </div>
 
-            <div className="border-l border-[var(--rule)] px-4 sm:px-6">
-              <dt className="text-xs text-[var(--ink-muted)]">{messages.home.challengesLabel}</dt>
-              <dd className="tabular-nums m-0 mt-1 mb-2 text-xl font-bold text-[var(--ink)] sm:text-2xl">
+            <div className="border-l border-[var(--rule)] px-2.5 sm:px-6">
+              <dt className="truncate text-[11px] text-[var(--ink-muted)] sm:text-xs">
+                {messages.home.challengesLabel}
+              </dt>
+              <dd className="tabular-nums m-0 mt-1 mb-2 text-lg font-bold text-[var(--ink)] sm:text-2xl">
                 {solvedChallengesCount}
-                <span className="text-sm font-normal text-[var(--ink-muted)]">
+                <span className="text-xs font-normal text-[var(--ink-muted)] sm:text-sm">
                   /{fundamentalsChallenges.length}
                 </span>
               </dd>
@@ -216,11 +220,13 @@ export function HomePage() {
               />
             </div>
 
-            <div className="border-l border-[var(--rule)] pl-4 sm:pl-6">
-              <dt className="text-xs text-[var(--ink-muted)]">{messages.home.projectsLabel}</dt>
-              <dd className="tabular-nums m-0 mt-1 mb-2 text-xl font-bold text-[var(--ink)] sm:text-2xl">
+            <div className="border-l border-[var(--rule)] pl-2.5 sm:pl-6">
+              <dt className="truncate text-[11px] text-[var(--ink-muted)] sm:text-xs">
+                {messages.home.projectsLabel}
+              </dt>
+              <dd className="tabular-nums m-0 mt-1 mb-2 text-lg font-bold text-[var(--ink)] sm:text-2xl">
                 {completedProjectsCount}
-                <span className="text-sm font-normal text-[var(--ink-muted)]">
+                <span className="text-xs font-normal text-[var(--ink-muted)] sm:text-sm">
                   /{projects.length}
                 </span>
               </dd>
@@ -235,9 +241,9 @@ export function HomePage() {
         </div>
 
         {/* Live runnable Kof workbench instrument */}
-        <div className="overflow-hidden rounded-[var(--radius-sm)] border border-[var(--bench-rule)] bg-[var(--bench-bg)] text-[var(--bench-ink)]">
+        <div className="min-w-0 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--bench-rule)] bg-[var(--bench-bg)] text-[var(--bench-ink)]">
           <div className="flex items-center justify-between gap-2 border-b border-[var(--bench-rule)] bg-[var(--bench-bar)] px-2">
-            <div role="tablist" aria-label="Exemplos Kof" className="flex items-stretch">
+            <div role="tablist" aria-label="Exemplos Kof" className="flex min-w-0 items-stretch overflow-x-auto">
               {DEMO_FILES.map((file, idx) => {
                 const active = idx === demoIdx;
                 return (
@@ -247,7 +253,7 @@ export function HomePage() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => handlePickDemo(idx)}
-                    className={`border-b-2 px-3 py-2.5 font-mono text-xs transition-colors cursor-pointer ${
+                    className={`shrink-0 border-b-2 px-2.5 py-2.5 font-mono text-xs transition-colors cursor-pointer sm:px-3 ${
                       active
                         ? 'border-[var(--bench-console)] text-[var(--bench-ink)] font-semibold'
                         : 'border-transparent text-[var(--bench-muted)] hover:text-[var(--bench-ink)]'
@@ -262,7 +268,7 @@ export function HomePage() {
             <button
               type="button"
               onClick={() => void handleRunDemo()}
-              className={`pressable my-1.5 inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-xs)] px-3 font-mono text-xs font-semibold cursor-pointer ${
+              className={`pressable my-1.5 inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[var(--radius-xs)] px-3 font-mono text-xs font-semibold cursor-pointer ${
                 demoRunning
                   ? 'bg-[var(--mark)] text-[var(--ink-inverse)]'
                   : 'bg-[var(--bench-console)] text-[var(--bench-bg)]'
@@ -339,7 +345,7 @@ export function HomePage() {
           </Link>
         </div>
 
-        <ol className="m-0 grid list-none grid-cols-1 border-t border-[var(--rule)] p-0 md:grid-cols-2 md:gap-x-10">
+        <ol className="m-0 grid list-none grid-cols-1 border-t border-[var(--rule)] p-0 md:grid-cols-2 md:gap-x-8 xl:grid-cols-3 xl:gap-x-10">
           {fundamentalsChallenges.map((challenge) => {
             const lesson = modules[0].lessons[challenge.index];
             const isCurrent = lesson.id === nextLesson.id;

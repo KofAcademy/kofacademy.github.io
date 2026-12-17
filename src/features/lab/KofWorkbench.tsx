@@ -350,7 +350,7 @@ export function KofWorkbench({
             value={code}
             onChange={handleCodeChange}
             onRun={() => void handleRun()}
-            minHeight={fullscreen ? '380px' : compact ? '210px' : '310px'}
+            minHeight={fullscreen ? '480px' : compact ? '230px' : '380px'}
           />
         </div>
 

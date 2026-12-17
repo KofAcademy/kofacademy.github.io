@@ -75,8 +75,39 @@
 }
 
 .app-container {
-  width: min(var(--container-max), calc(100% - 32px));
+  width: min(var(--container-max), calc(100% - 28px));
   margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .app-container {
+    width: min(var(--container-max), calc(100% - 56px));
+  }
+}
+
+@media (min-width: 1440px) {
+  .app-container {
+    width: min(var(--container-max), calc(100% - 80px));
+  }
+}
+
+/* Studio routes (Lab & Split-screen Classroom) can stretch wider on large monitors */
+.studio-wide {
+  width: min(var(--container-studio), 100%);
+  margin-inline: auto;
+}
+
+/* Prevent iOS Safari zoom on focus & hide fixed mobile dock while typing */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  body:has(input:focus, textarea:focus, .cm-content:focus) .mobile-dock {
+    display: none;
+  }
 }
 
 .tabular-nums {

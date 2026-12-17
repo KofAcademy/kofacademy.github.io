@@ -140,7 +140,7 @@ export function DataPage() {
             <button
               type="button"
               onClick={handleExport}
-              className="pressable inline-flex h-10 items-center gap-2 rounded-[var(--radius-xs)] bg-[var(--signal)] px-4 text-sm font-semibold text-[var(--signal-ink)] hover:bg-[var(--signal-hover)] cursor-pointer"
+              className="pressable inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-[var(--radius-xs)] bg-[var(--signal)] px-4 text-sm font-semibold text-[var(--signal-ink)] hover:bg-[var(--signal-hover)] cursor-pointer sm:flex-initial"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               <span>{copy.exportBtn}</span>
@@ -149,7 +149,7 @@ export function DataPage() {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="pressable inline-flex h-10 items-center gap-2 rounded-[var(--radius-xs)] border border-[var(--rule-strong)] bg-[var(--paper-raised)] px-3.5 text-sm font-medium text-[var(--ink)] hover:border-[var(--signal)] cursor-pointer"
+              className="pressable inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-[var(--radius-xs)] border border-[var(--rule-strong)] bg-[var(--paper-raised)] px-3.5 text-sm font-medium text-[var(--ink)] hover:border-[var(--signal)] cursor-pointer sm:flex-initial"
             >
               <Upload className="h-4 w-4" aria-hidden="true" />
               <span>{copy.importBtn}</span>

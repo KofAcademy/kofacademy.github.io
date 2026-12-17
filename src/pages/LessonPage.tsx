@@ -247,8 +247,11 @@ export function LessonPage({ section }: LessonPageProps) {
           </Link>
           {currentModule && (
             <>
-              <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
-              <span className="tabular-nums truncate text-[var(--ink-muted)]">
+              <ChevronRight
+                className="hidden h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)] sm:inline"
+                aria-hidden="true"
+              />
+              <span className="tabular-nums hidden truncate text-[var(--ink-muted)] sm:inline">
                 {currentModule.code} {currentModule.titles[locale]}
               </span>
             </>
@@ -322,10 +325,10 @@ export function LessonPage({ section }: LessonPageProps) {
       <div
         className={`grid grid-cols-1 gap-8 items-start ${
           splitLabOpen
-            ? 'xl:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]'
+            ? 'xl:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] xl:gap-10'
             : focusMode
-              ? 'lg:grid-cols-[minmax(0,740px)] lg:justify-center'
-              : 'lg:grid-cols-[248px_minmax(0,1fr)]'
+              ? 'lg:grid-cols-[minmax(0,780px)] lg:justify-center'
+              : 'lg:grid-cols-[270px_minmax(0,1fr)] xl:grid-cols-[290px_minmax(0,1fr)] xl:gap-12'
         }`}
       >
         {!focusMode && !splitLabOpen && (
@@ -503,7 +506,10 @@ export function LessonPage({ section }: LessonPageProps) {
         </div>
 
         {splitLabOpen && (
-          <aside aria-label={messages.nav.lab} className="xl:sticky xl:top-20 min-w-0">
+          <aside
+            aria-label={messages.nav.lab}
+            className="order-first min-w-0 xl:order-last xl:sticky xl:top-20"
+          >
             <Suspense
               fallback={
                 <div className="border border-[var(--rule)] p-6 text-sm text-[var(--ink-muted)]">

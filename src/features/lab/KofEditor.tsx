@@ -184,7 +184,7 @@ export function KofEditor({
               type="button"
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => insertSymbol(sym)}
-              className="pressable min-h-8 min-w-8 flex-1 rounded-[var(--radius-xs)] border border-[var(--bench-rule)] bg-[var(--bench-bg)] px-2 font-mono text-xs font-semibold text-[var(--bench-ink)] hover:border-[var(--bench-console)] cursor-pointer"
+              className="pressable min-h-10 min-w-9 flex-1 rounded-[var(--radius-xs)] border border-[var(--bench-rule)] bg-[var(--bench-bg)] px-2 font-mono text-xs font-semibold text-[var(--bench-ink)] hover:border-[var(--bench-console)] cursor-pointer sm:min-h-8 sm:min-w-8"
             >
               {sym}
             </button>

@@ -83,7 +83,7 @@ export function CoursePage() {
       />
 
       <div className="flex flex-col gap-4 border-b border-[var(--rule)] pb-3 sm:flex-row sm:items-end sm:justify-between">
-        <div role="group" aria-label={messages.course.title} className="flex items-center gap-5">
+        <div role="group" aria-label={messages.course.title} className="flex items-center gap-5 overflow-x-auto">
           {filters.map(({ id, label }) => {
             const active = filter === id;
             return (
@@ -92,7 +92,7 @@ export function CoursePage() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(id)}
-                className={`border-b-2 pb-2 text-sm font-medium transition-colors cursor-pointer ${
+                className={`shrink-0 border-b-2 pb-2 text-sm font-medium transition-colors cursor-pointer ${
                   active
                     ? 'border-[var(--signal)] text-[var(--ink)] font-semibold'
                     : 'border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]'
@@ -123,16 +123,20 @@ export function CoursePage() {
       {visibleModules.length === 0 ? (
         <p className="m-0 py-10 text-sm text-[var(--ink-muted)]">{messages.course.emptySearch}</p>
       ) : (
-        <div className="divide-y divide-[var(--rule)] border-b border-[var(--rule)]">
+        <div className="grid grid-cols-1 items-start border-t border-[var(--rule)] xl:grid-cols-2 xl:gap-x-12">
           {visibleModules.map(({ mod, completedInMod, matchingLessons }) => {
             const isOpenByDefault = Boolean(normalizedQuery) || mod.index === 0;
             const modComplete = completedInMod === mod.lessons.length;
 
             return (
-              <details key={mod.slug} open={isOpenByDefault} className="py-1">
-                <summary className="row-interactive flex cursor-pointer list-none items-center gap-4 px-2 py-4">
+              <details
+                key={mod.slug}
+                open={isOpenByDefault}
+                className="border-b border-[var(--rule)] py-1"
+              >
+                <summary className="row-interactive flex cursor-pointer list-none items-center gap-3 px-1 py-4 sm:gap-4 sm:px-2">
                   <span
-                    className={`tabular-nums w-8 shrink-0 font-mono text-base font-bold ${
+                    className={`tabular-nums w-7 shrink-0 font-mono text-sm font-bold sm:w-8 sm:text-base ${
                       modComplete ? 'text-[var(--ok-ink)]' : 'text-[var(--ink-muted)]'
                     }`}
                   >
@@ -142,7 +146,7 @@ export function CoursePage() {
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
                       <span
-                        className="text-lg font-bold text-[var(--ink)]"
+                        className="text-base font-bold text-[var(--ink)] sm:text-lg"
                         style={{ fontFamily: 'var(--font-display)' }}
                       >
                         {mod.titles[locale]}
@@ -151,7 +155,7 @@ export function CoursePage() {
                     </div>
                   </div>
 
-                  <div className="hidden w-24 shrink-0 sm:block">
+                  <div className="hidden w-20 shrink-0 sm:block">
                     <ProgressBar
                       value={completedInMod}
                       max={mod.lessons.length}
@@ -170,7 +174,7 @@ export function CoursePage() {
                   />
                 </summary>
 
-                <ul className="m-0 mb-3 ml-10 list-none border-t border-[var(--rule)] p-0 sm:ml-12">
+                <ul className="m-0 mb-3 ml-2 list-none border-t border-[var(--rule)] p-0 sm:ml-11">
                   {matchingLessons.map((lesson) => {
                     const isDone = doneSet.has(lesson.id);
                     const isFav = favSet.has(lesson.id);

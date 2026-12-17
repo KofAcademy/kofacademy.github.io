@@ -199,7 +199,7 @@ export function ProgressPage() {
 
       <section className="space-y-4">
         <h2 className="m-0 text-xl font-bold">{copy.byModuleTitle}</h2>
-        <div className="grid grid-cols-1 border-t border-[var(--rule)] md:grid-cols-2 md:gap-x-10">
+        <div className="grid grid-cols-1 border-t border-[var(--rule)] md:grid-cols-2 md:gap-x-8 xl:grid-cols-3 xl:gap-x-10">
           {modules.map((mod) => {
             const doneCount = mod.lessons.filter((l) => doneSet.has(l.id)).length;
             const firstPending = mod.lessons.find((l) => !doneSet.has(l.id)) ?? mod.lessons[0];
@@ -239,7 +239,7 @@ export function ProgressPage() {
           {pendingChallenges.length === 0 ? copy.allSolved : copy.pendingTitle}
         </h2>
         {pendingChallenges.length > 0 && (
-          <ul className="m-0 grid list-none grid-cols-1 border-t border-[var(--rule)] p-0 sm:grid-cols-2 md:gap-x-10">
+          <ul className="m-0 grid list-none grid-cols-1 border-t border-[var(--rule)] p-0 sm:grid-cols-2 sm:gap-x-8 xl:grid-cols-3 xl:gap-x-10">
             {pendingChallenges.map((c) => {
               const lesson = modules[0].lessons[c.index];
               return (
