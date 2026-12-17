@@ -60,8 +60,9 @@ export function MarkdownRenderer({
 
     // Rewrite links to SPA routes or safe external links
     for (const anchor of el.querySelectorAll('a')) {
-      const href = anchor.getAttribute('href') ?? '';
+      const href = (anchor.getAttribute('href') ?? '').trim();
       anchor.removeAttribute('href');
+      if (!href) continue;
       try {
         const resolved = new URL(href, SOURCE_RAW_BASE + lessonId);
         if (resolved.href.startsWith(SOURCE_RAW_BASE) && /\.(md|kf)$/i.test(resolved.pathname)) {
@@ -168,9 +169,9 @@ export function MarkdownRenderer({
         <button
           type="button"
           onClick={() => setShowTranslated((prev) => !prev)}
-          className="inline-flex min-h-10 items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)] cursor-pointer"
+          className="pressable inline-flex min-h-10 items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--rule)] bg-[var(--paper-well)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] hover:border-[var(--rule-strong)] cursor-pointer"
         >
-          <Languages className="h-4 w-4 text-[var(--brand-primary)]" aria-hidden="true" />
+          <Languages className="h-4 w-4 text-[var(--signal)]" aria-hidden="true" />
           <span>
             {showTranslated
               ? messages.reader.machineTranslationShowPt

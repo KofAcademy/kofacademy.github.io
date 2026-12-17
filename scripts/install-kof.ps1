@@ -1,4 +1,4 @@
-﻿param(
+param(
   [string]$Version = "0.8.1",
   [string]$InstallRoot = (Join-Path $HOME ".kof")
 )

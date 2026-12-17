@@ -72,6 +72,31 @@
     background-color: var(--signal-tint);
     color: var(--ink);
   }
+
+  select option {
+    background-color: var(--paper-raised);
+    color: var(--ink);
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 60;
+  transform: translateY(-160%);
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius-xs);
+  background-color: var(--ink);
+  color: var(--ink-inverse);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 150ms var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 .app-container {
@@ -208,6 +233,14 @@ details[open] > summary .disclosure-chevron {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .skip-link,
+  .pressable,
+  .row-interactive,
+  .card-interactive,
+  .disclosure-chevron {
+    transition: none;
+  }
+
   .pressable:active,
   .card-interactive:active {
     transform: none;

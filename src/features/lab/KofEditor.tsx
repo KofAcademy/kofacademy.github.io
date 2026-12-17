@@ -27,8 +27,8 @@ const SYMBOLS = ['( )', '{ }', '[ ]', '" "', '=', '+', '->', ';'] as const;
 const editorTheme = EditorView.theme(
   {
     '&': {
-      backgroundColor: 'var(--surface-code)',
-      color: 'var(--ink-code)',
+      backgroundColor: 'var(--bench-bg)',
+      color: 'var(--bench-ink)',
       fontFamily: 'var(--font-mono)',
       fontSize: '0.94rem',
     },
@@ -39,12 +39,12 @@ const editorTheme = EditorView.theme(
     },
     '.cm-content': {
       padding: '12px 0',
-      caretColor: 'var(--ink-console)',
+      caretColor: 'var(--bench-console)',
     },
     '.cm-gutters': {
-      backgroundColor: 'var(--surface-code)',
-      color: 'var(--ink-muted)',
-      borderRight: '1px solid var(--border-subtle)',
+      backgroundColor: 'var(--bench-bg)',
+      color: 'var(--bench-muted)',
+      borderRight: '1px solid var(--bench-rule)',
       paddingRight: '4px',
     },
     '.cm-activeLine': {
@@ -52,7 +52,7 @@ const editorTheme = EditorView.theme(
     },
     '.cm-activeLineGutter': {
       backgroundColor: 'rgba(255, 255, 255, 0.06)',
-      color: 'var(--ink-code)',
+      color: 'var(--bench-ink)',
     },
     '&.cm-focused': {
       outline: 'none',
@@ -61,7 +61,7 @@ const editorTheme = EditorView.theme(
       backgroundColor: 'rgba(46, 168, 127, 0.35)',
     },
     '.cm-cursor': {
-      borderLeftColor: 'var(--ink-console)',
+      borderLeftColor: 'var(--bench-console)',
       borderLeftWidth: '2px',
     },
   },

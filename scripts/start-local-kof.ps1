@@ -1,4 +1,4 @@
-﻿param(
+param(
   [int]$Port = 4321,
   [string]$InstallRoot = (Join-Path $HOME ".kof")
 )

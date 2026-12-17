@@ -42,8 +42,29 @@ export function AppShell() {
     setTheme(next);
   };
 
+  const a11yCopy = {
+    pt: {
+      skipToContent: 'Pular para o conteúdo principal',
+      primaryNav: 'Navegação principal',
+      mobileNav: 'Navegação móvel',
+    },
+    en: {
+      skipToContent: 'Skip to main content',
+      primaryNav: 'Primary navigation',
+      mobileNav: 'Mobile navigation',
+    },
+    es: {
+      skipToContent: 'Saltar al contenido principal',
+      primaryNav: 'Navegación principal',
+      mobileNav: 'Navegación móvil',
+    },
+  }[locale];
+
   return (
     <div className="min-h-dvh flex flex-col bg-[var(--paper)] text-[var(--ink)] pb-20 md:pb-0">
+      <a href="#main-content" className="skip-link">
+        {a11yCopy.skipToContent}
+      </a>
       <header className="chrome-bar sticky top-0 z-30 border-b border-[var(--rule)]">
         <div className="app-container flex h-14 items-center justify-between gap-2 sm:h-15 sm:gap-4">
           <div className="flex min-w-0 items-center gap-6 lg:gap-8">
@@ -62,7 +83,7 @@ export function AppShell() {
               <span className="truncate">Kof Academy</span>
             </Link>
 
-            <nav aria-label="Principal" className="hidden md:flex h-15 items-stretch gap-5 lg:gap-6">
+            <nav aria-label={a11yCopy.primaryNav} className="hidden md:flex h-15 items-stretch gap-5 lg:gap-6">
               {navItems.map(({ to, label, end }) => (
                 <NavLink
                   key={to}
@@ -179,7 +200,7 @@ export function AppShell() {
         </div>
       </header>
 
-      <main className="app-container flex-1 py-6 sm:py-8 md:py-10">
+      <main id="main-content" tabIndex={-1} className="app-container flex-1 py-6 focus:outline-none sm:py-8 md:py-10">
         <Outlet />
       </main>
 
@@ -213,7 +234,7 @@ export function AppShell() {
       </footer>
 
       <nav
-        aria-label="Navegação móvel"
+        aria-label={a11yCopy.mobileNav}
         className="mobile-dock chrome-bar fixed inset-x-0 bottom-0 z-30 flex border-t border-[var(--rule)] px-1 pt-1 md:hidden"
         style={{ paddingBottom: 'max(6px, env(safe-area-inset-bottom))' }}
       >
