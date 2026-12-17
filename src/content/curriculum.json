@@ -1,0 +1,1440 @@
+{
+  "sourceRepo": "https://github.com/lunalully/curso-completo-de-kof",
+  "sourceRawBase": "https://raw.githubusercontent.com/lunalully/curso-completo-de-kof/main/",
+  "modules": [
+    {
+      "index": 0,
+      "code": "00",
+      "slug": "00-fundamentos",
+      "titles": {
+        "pt": "Fundamentos",
+        "en": "Fundamentals",
+        "es": "Fundamentos"
+      },
+      "hints": {
+        "pt": "Sintaxe, funções e coleções",
+        "en": "Syntax, functions and collections",
+        "es": "Sintaxis, funciones y colecciones"
+      },
+      "lessons": [
+        {
+          "id": "00-fundamentos/01-introducao.md",
+          "moduleIndex": 0,
+          "moduleSlug": "00-fundamentos",
+          "order": 0,
+          "file": "01-introducao.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Fundamentos de Kof",
+            "en": "Kof fundamentals",
+            "es": "Fundamentos de Kof"
+          }
+        },
+        {
+          "id": "00-fundamentos/02-sintaxe-e-tipos.md",
+          "moduleIndex": 0,
+          "moduleSlug": "00-fundamentos",
+          "order": 1,
+          "file": "02-sintaxe-e-tipos.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Sintaxe e Tipos",
+            "en": "Syntax and types",
+            "es": "Sintaxis y tipos"
+          }
+        },
+        {
+          "id": "00-fundamentos/03-controle-de-fluxo.md",
+          "moduleIndex": 0,
+          "moduleSlug": "00-fundamentos",
+          "order": 2,
+          "file": "03-controle-de-fluxo.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Controle de Fluxo",
+            "en": "Control flow",
+            "es": "Control de flujo"
+          }
+        },
+        {
+          "id": "00-fundamentos/04-funcoes-e-lambdas.md",
+          "moduleIndex": 0,
+          "moduleSlug": "00-fundamentos",
+          "order": 3,
+          "file": "04-funcoes-e-lambdas.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Funções e Lambdas",
+            "en": "Functions and lambdas",
+            "es": "Funciones y lambdas"
+          }
+        },
+        {
+          "id": "00-fundamentos/05-classes-records.md",
+          "moduleIndex": 0,
+          "moduleSlug": "00-fundamentos",
+          "order": 4,
+          "file": "05-classes-records.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Classes, Records e Interfaces",
+            "en": "Classes, records and interfaces",
+            "es": "Clases, registros e interfaces"
+          }
+        },
+        {
+          "id": "00-fundamentos/06-colecoes.md",
+          "moduleIndex": 0,
+          "moduleSlug": "00-fundamentos",
+          "order": 5,
+          "file": "06-colecoes.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Coleções",
+            "en": "Collections",
+            "es": "Colecciones"
+          }
+        },
+        {
+          "id": "00-fundamentos/07-erros.md",
+          "moduleIndex": 0,
+          "moduleSlug": "00-fundamentos",
+          "order": 6,
+          "file": "07-erros.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Erros e Exceções",
+            "en": "Errors and exceptions",
+            "es": "Errores y excepciones"
+          }
+        },
+        {
+          "id": "00-fundamentos/08-json-io.md",
+          "moduleIndex": 0,
+          "moduleSlug": "00-fundamentos",
+          "order": 7,
+          "file": "08-json-io.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "JSON e kof.io",
+            "en": "JSON and kof.io",
+            "es": "JSON y kof.io"
+          }
+        },
+        {
+          "id": "00-fundamentos/exercicios.md",
+          "moduleIndex": 0,
+          "moduleSlug": "00-fundamentos",
+          "order": 8,
+          "file": "exercicios.md",
+          "isExercise": true,
+          "titles": {
+            "pt": "Exercícios",
+            "en": "Exercises",
+            "es": "Ejercicios"
+          }
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "code": "01",
+      "slug": "01-algoritmos",
+      "titles": {
+        "pt": "Algoritmos",
+        "en": "Algorithms",
+        "es": "Algoritmos"
+      },
+      "hints": {
+        "pt": "Busca, ordenação e recursão",
+        "en": "Searching, sorting and recursion",
+        "es": "Búsqueda, ordenación y recursión"
+      },
+      "lessons": [
+        {
+          "id": "01-algoritmos/00-intro.md",
+          "moduleIndex": 1,
+          "moduleSlug": "01-algoritmos",
+          "order": 0,
+          "file": "00-intro.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Algoritmos",
+            "en": "Algorithms",
+            "es": "Algoritmos"
+          }
+        },
+        {
+          "id": "01-algoritmos/02-busca.md",
+          "moduleIndex": 1,
+          "moduleSlug": "01-algoritmos",
+          "order": 1,
+          "file": "02-busca.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Busca",
+            "en": "Search",
+            "es": "Búsqueda"
+          }
+        },
+        {
+          "id": "01-algoritmos/03-ordenacao.md",
+          "moduleIndex": 1,
+          "moduleSlug": "01-algoritmos",
+          "order": 2,
+          "file": "03-ordenacao.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Ordenação",
+            "en": "Sorting",
+            "es": "Ordenación"
+          }
+        },
+        {
+          "id": "01-algoritmos/04-recursao.md",
+          "moduleIndex": 1,
+          "moduleSlug": "01-algoritmos",
+          "order": 3,
+          "file": "04-recursao.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Recursão",
+            "en": "Recursion",
+            "es": "Recursión"
+          }
+        },
+        {
+          "id": "01-algoritmos/05-complexidade.md",
+          "moduleIndex": 1,
+          "moduleSlug": "01-algoritmos",
+          "order": 4,
+          "file": "05-complexidade.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Complexidade (Big-O)",
+            "en": "Complexity (Big-O)",
+            "es": "Complejidad (Big-O)"
+          }
+        },
+        {
+          "id": "01-algoritmos/exercicios.md",
+          "moduleIndex": 1,
+          "moduleSlug": "01-algoritmos",
+          "order": 5,
+          "file": "exercicios.md",
+          "isExercise": true,
+          "titles": {
+            "pt": "Exercícios",
+            "en": "Exercises",
+            "es": "Ejercicios"
+          }
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "code": "02",
+      "slug": "02-estruturas-de-dados",
+      "titles": {
+        "pt": "Estruturas de dados",
+        "en": "Data structures",
+        "es": "Estructuras de datos"
+      },
+      "hints": {
+        "pt": "Pilhas, filas e grafos",
+        "en": "Stacks, queues and graphs",
+        "es": "Pilas, colas y grafos"
+      },
+      "lessons": [
+        {
+          "id": "02-estruturas-de-dados/00-intro.md",
+          "moduleIndex": 2,
+          "moduleSlug": "02-estruturas-de-dados",
+          "order": 0,
+          "file": "00-intro.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Estruturas de Dados",
+            "en": "Data structures",
+            "es": "Estructuras de datos"
+          }
+        },
+        {
+          "id": "02-estruturas-de-dados/01-arrays.md",
+          "moduleIndex": 2,
+          "moduleSlug": "02-estruturas-de-dados",
+          "order": 1,
+          "file": "01-arrays.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Arrays",
+            "en": "Arrays",
+            "es": "Arrays"
+          }
+        },
+        {
+          "id": "02-estruturas-de-dados/02-lista.md",
+          "moduleIndex": 2,
+          "moduleSlug": "02-estruturas-de-dados",
+          "order": 2,
+          "file": "02-lista.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "List\\<T\\>",
+            "en": "List\\<T\\>",
+            "es": "List\\<T\\>"
+          }
+        },
+        {
+          "id": "02-estruturas-de-dados/03-pilha.md",
+          "moduleIndex": 2,
+          "moduleSlug": "02-estruturas-de-dados",
+          "order": 3,
+          "file": "03-pilha.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Pilha (LIFO)",
+            "en": "Stack (LIFO)",
+            "es": "Pila (LIFO)"
+          }
+        },
+        {
+          "id": "02-estruturas-de-dados/04-fila.md",
+          "moduleIndex": 2,
+          "moduleSlug": "02-estruturas-de-dados",
+          "order": 4,
+          "file": "04-fila.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Fila (FIFO)",
+            "en": "Queue (FIFO)",
+            "es": "Cola (FIFO)"
+          }
+        },
+        {
+          "id": "02-estruturas-de-dados/05-grafos.md",
+          "moduleIndex": 2,
+          "moduleSlug": "02-estruturas-de-dados",
+          "order": 5,
+          "file": "05-grafos.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Grafos",
+            "en": "Graphs",
+            "es": "Grafos"
+          }
+        },
+        {
+          "id": "02-estruturas-de-dados/06-hash.md",
+          "moduleIndex": 2,
+          "moduleSlug": "02-estruturas-de-dados",
+          "order": 6,
+          "file": "06-hash.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Tabela Hash e Map",
+            "en": "Hash tables and maps",
+            "es": "Tablas hash y mapas"
+          }
+        },
+        {
+          "id": "02-estruturas-de-dados/exercicios.md",
+          "moduleIndex": 2,
+          "moduleSlug": "02-estruturas-de-dados",
+          "order": 7,
+          "file": "exercicios.md",
+          "isExercise": true,
+          "titles": {
+            "pt": "Exercícios",
+            "en": "Exercises",
+            "es": "Ejercicios"
+          }
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "code": "03",
+      "slug": "03-banco-de-dados",
+      "titles": {
+        "pt": "Banco de dados",
+        "en": "Databases",
+        "es": "Bases de datos"
+      },
+      "hints": {
+        "pt": "SQL e transações",
+        "en": "SQL and transactions",
+        "es": "SQL y transacciones"
+      },
+      "lessons": [
+        {
+          "id": "03-banco-de-dados/01-sql.md",
+          "moduleIndex": 3,
+          "moduleSlug": "03-banco-de-dados",
+          "order": 0,
+          "file": "01-sql.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Fundamentos de SQL",
+            "en": "SQL fundamentals",
+            "es": "Fundamentos de SQL"
+          }
+        },
+        {
+          "id": "03-banco-de-dados/02-kof-db.md",
+          "moduleIndex": 3,
+          "moduleSlug": "03-banco-de-dados",
+          "order": 1,
+          "file": "02-kof-db.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "A API kof.db",
+            "en": "The kof.db API",
+            "es": "La API kof.db"
+          }
+        },
+        {
+          "id": "03-banco-de-dados/03-transacoes.md",
+          "moduleIndex": 3,
+          "moduleSlug": "03-banco-de-dados",
+          "order": 2,
+          "file": "03-transacoes.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Transações",
+            "en": "Transactions",
+            "es": "Transacciones"
+          }
+        },
+        {
+          "id": "03-banco-de-dados/04-crud-web.md",
+          "moduleIndex": 3,
+          "moduleSlug": "03-banco-de-dados",
+          "order": 3,
+          "file": "04-crud-web.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "CRUD + API Web",
+            "en": "CRUD + API Web",
+            "es": "CRUD + API Web"
+          }
+        },
+        {
+          "id": "03-banco-de-dados/exercicios.md",
+          "moduleIndex": 3,
+          "moduleSlug": "03-banco-de-dados",
+          "order": 4,
+          "file": "exercicios.md",
+          "isExercise": true,
+          "titles": {
+            "pt": "Exercícios",
+            "en": "Exercises",
+            "es": "Ejercicios"
+          }
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "code": "04",
+      "slug": "04-seguranca",
+      "titles": {
+        "pt": "Segurança",
+        "en": "Security",
+        "es": "Seguridad"
+      },
+      "hints": {
+        "pt": "Senhas, chaves e autenticação",
+        "en": "Passwords, keys and authentication",
+        "es": "Contraseñas, claves y autenticación"
+      },
+      "lessons": [
+        {
+          "id": "04-seguranca/01-senhas.md",
+          "moduleIndex": 4,
+          "moduleSlug": "04-seguranca",
+          "order": 0,
+          "file": "01-senhas.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Senhas",
+            "en": "Passwords",
+            "es": "Contraseñas"
+          }
+        },
+        {
+          "id": "04-seguranca/02-crypto.md",
+          "moduleIndex": 4,
+          "moduleSlug": "04-seguranca",
+          "order": 1,
+          "file": "02-crypto.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Criptografia",
+            "en": "Cryptography",
+            "es": "Criptografía"
+          }
+        },
+        {
+          "id": "04-seguranca/03-jwt.md",
+          "moduleIndex": 4,
+          "moduleSlug": "04-seguranca",
+          "order": 2,
+          "file": "03-jwt.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "JWT",
+            "en": "JWT",
+            "es": "JWT"
+          }
+        },
+        {
+          "id": "04-seguranca/04-segredos.md",
+          "moduleIndex": 4,
+          "moduleSlug": "04-seguranca",
+          "order": 3,
+          "file": "04-segredos.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Segredos e Logs",
+            "en": "Secrets and logs",
+            "es": "Secretos y registros"
+          }
+        },
+        {
+          "id": "04-seguranca/05-auth-web.md",
+          "moduleIndex": 4,
+          "moduleSlug": "04-seguranca",
+          "order": 4,
+          "file": "05-auth-web.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Autenticação e Autorização Web",
+            "en": "Web authentication and authorization",
+            "es": "Autenticación y autorización web"
+          }
+        },
+        {
+          "id": "04-seguranca/exercicios.md",
+          "moduleIndex": 4,
+          "moduleSlug": "04-seguranca",
+          "order": 5,
+          "file": "exercicios.md",
+          "isExercise": true,
+          "titles": {
+            "pt": "Exercícios",
+            "en": "Exercises",
+            "es": "Ejercicios"
+          }
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "code": "05",
+      "slug": "05-redes",
+      "titles": {
+        "pt": "Redes",
+        "en": "Networks",
+        "es": "Redes"
+      },
+      "hints": {
+        "pt": "TCP/IP e concorrência",
+        "en": "TCP/IP and concurrency",
+        "es": "TCP/IP y concurrencia"
+      },
+      "lessons": [
+        {
+          "id": "05-redes/01-modelo.md",
+          "moduleIndex": 5,
+          "moduleSlug": "05-redes",
+          "order": 0,
+          "file": "01-modelo.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Modelo TCP/IP",
+            "en": "TCP/IP model",
+            "es": "Modelo TCP/IP"
+          }
+        },
+        {
+          "id": "05-redes/02-http.md",
+          "moduleIndex": 5,
+          "moduleSlug": "05-redes",
+          "order": 1,
+          "file": "02-http.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "HTTP",
+            "en": "HTTP",
+            "es": "HTTP"
+          }
+        },
+        {
+          "id": "05-redes/03-sockets.md",
+          "moduleIndex": 5,
+          "moduleSlug": "05-redes",
+          "order": 2,
+          "file": "03-sockets.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Sockets (o que a plataforma abstrai)",
+            "en": "Sockets (what the platform abstracts)",
+            "es": "Sockets (qué abstrae la plataforma)"
+          }
+        },
+        {
+          "id": "05-redes/04-concorrencia.md",
+          "moduleIndex": 5,
+          "moduleSlug": "05-redes",
+          "order": 3,
+          "file": "04-concorrencia.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Concorrência com spawn",
+            "en": "Concurrency with spawn",
+            "es": "Concurrencia con spawn"
+          }
+        },
+        {
+          "id": "05-redes/exercicios.md",
+          "moduleIndex": 5,
+          "moduleSlug": "05-redes",
+          "order": 4,
+          "file": "exercicios.md",
+          "isExercise": true,
+          "titles": {
+            "pt": "Exercícios",
+            "en": "Exercises",
+            "es": "Ejercicios"
+          }
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "code": "06",
+      "slug": "06-http-servidores",
+      "titles": {
+        "pt": "HTTP e servidores",
+        "en": "HTTP and servers",
+        "es": "HTTP y servidores"
+      },
+      "hints": {
+        "pt": "Rotas, middleware e REST",
+        "en": "Routes, middleware and REST",
+        "es": "Rutas, middleware y REST"
+      },
+      "lessons": [
+        {
+          "id": "06-http-servidores/01-web-app.md",
+          "moduleIndex": 6,
+          "moduleSlug": "06-http-servidores",
+          "order": 0,
+          "file": "01-web-app.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "web.app() — Rotas e API",
+            "en": "web.app() — Routes and API",
+            "es": "web.app() — Rutas y API"
+          }
+        },
+        {
+          "id": "06-http-servidores/02-middleware.md",
+          "moduleIndex": 6,
+          "moduleSlug": "06-http-servidores",
+          "order": 1,
+          "file": "02-middleware.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Middleware",
+            "en": "Middleware",
+            "es": "Middleware"
+          }
+        },
+        {
+          "id": "06-http-servidores/03-rest.md",
+          "moduleIndex": 6,
+          "moduleSlug": "06-http-servidores",
+          "order": 2,
+          "file": "03-rest.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "REST",
+            "en": "REST",
+            "es": "REST"
+          }
+        },
+        {
+          "id": "06-http-servidores/04-projeto-completo.md",
+          "moduleIndex": 6,
+          "moduleSlug": "06-http-servidores",
+          "order": 3,
+          "file": "04-projeto-completo.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Projeto Completo",
+            "en": "Complete project",
+            "es": "Proyecto completo"
+          }
+        },
+        {
+          "id": "06-http-servidores/exercicios.md",
+          "moduleIndex": 6,
+          "moduleSlug": "06-http-servidores",
+          "order": 4,
+          "file": "exercicios.md",
+          "isExercise": true,
+          "titles": {
+            "pt": "Exercícios",
+            "en": "Exercises",
+            "es": "Ejercicios"
+          }
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "code": "07",
+      "slug": "07-frontend",
+      "titles": {
+        "pt": "Frontend",
+        "en": "Frontend",
+        "es": "Frontend"
+      },
+      "hints": {
+        "pt": "Interfaces com KofJS",
+        "en": "Interfaces with KofJS",
+        "es": "Interfaces con KofJS"
+      },
+      "lessons": [
+        {
+          "id": "07-frontend/01-cores-temas.md",
+          "moduleIndex": 7,
+          "moduleSlug": "07-frontend",
+          "order": 0,
+          "file": "01-cores-temas.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Color, Palette e Theme",
+            "en": "Color, Palette and Theme",
+            "es": "Color, Palette y Theme"
+          }
+        },
+        {
+          "id": "07-frontend/02-widgets.md",
+          "moduleIndex": 7,
+          "moduleSlug": "07-frontend",
+          "order": 1,
+          "file": "02-widgets.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Widgets: Window, Label, Button, Input",
+            "en": "Widgets: Window, Label, Button, Input",
+            "es": "Widgets: Window, Label, Button, Input"
+          }
+        },
+        {
+          "id": "07-frontend/03-layout.md",
+          "moduleIndex": 7,
+          "moduleSlug": "07-frontend",
+          "order": 2,
+          "file": "03-layout.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Layout: Column, Row, View, Style",
+            "en": "Layout: Column, Row, View, Style",
+            "es": "Layout: Column, Row, View, Style"
+          }
+        },
+        {
+          "id": "07-frontend/04-kofjs.md",
+          "moduleIndex": 7,
+          "moduleSlug": "07-frontend",
+          "order": 3,
+          "file": "04-kofjs.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "KofJS e o fluxo web",
+            "en": "KofJS and the web workflow",
+            "es": "KofJS y el flujo web"
+          }
+        },
+        {
+          "id": "07-frontend/exercicios.md",
+          "moduleIndex": 7,
+          "moduleSlug": "07-frontend",
+          "order": 4,
+          "file": "exercicios.md",
+          "isExercise": true,
+          "titles": {
+            "pt": "Exercícios",
+            "en": "Exercises",
+            "es": "Ejercicios"
+          }
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "code": "08",
+      "slug": "08-boas-praticas",
+      "titles": {
+        "pt": "Boas práticas",
+        "en": "Best practices",
+        "es": "Buenas prácticas"
+      },
+      "hints": {
+        "pt": "Configuração, estilo e logs",
+        "en": "Configuration, style and logs",
+        "es": "Configuración, estilo y registros"
+      },
+      "lessons": [
+        {
+          "id": "08-boas-praticas/01-filosofia.md",
+          "moduleIndex": 8,
+          "moduleSlug": "08-boas-praticas",
+          "order": 0,
+          "file": "01-filosofia.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Filosofia: como pensar em Kof",
+            "en": "How to think in Kof",
+            "es": "Cómo pensar en Kof"
+          }
+        },
+        {
+          "id": "08-boas-praticas/02-idioms.md",
+          "moduleIndex": 8,
+          "moduleSlug": "08-boas-praticas",
+          "order": 1,
+          "file": "02-idioms.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Idioms",
+            "en": "Idioms",
+            "es": "Idioms"
+          }
+        },
+        {
+          "id": "08-boas-praticas/03-anti-patterns.md",
+          "moduleIndex": 8,
+          "moduleSlug": "08-boas-praticas",
+          "order": 2,
+          "file": "03-anti-patterns.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Anti-patterns",
+            "en": "Anti-patterns",
+            "es": "Anti-patterns"
+          }
+        },
+        {
+          "id": "08-boas-praticas/04-testes.md",
+          "moduleIndex": 8,
+          "moduleSlug": "08-boas-praticas",
+          "order": 3,
+          "file": "04-testes.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Testes",
+            "en": "Tests",
+            "es": "Pruebas"
+          }
+        },
+        {
+          "id": "08-boas-praticas/05-configuracao.md",
+          "moduleIndex": 8,
+          "moduleSlug": "08-boas-praticas",
+          "order": 4,
+          "file": "05-configuracao.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Configuração (kof.config)",
+            "en": "Configuration (kof.config)",
+            "es": "Configuración (kof.config)"
+          }
+        },
+        {
+          "id": "08-boas-praticas/06-logging.md",
+          "moduleIndex": 8,
+          "moduleSlug": "08-boas-praticas",
+          "order": 5,
+          "file": "06-logging.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Logging (kof.log)",
+            "en": "Logging (kof.log)",
+            "es": "Logging (kof.log)"
+          }
+        },
+        {
+          "id": "08-boas-praticas/exercicios.md",
+          "moduleIndex": 8,
+          "moduleSlug": "08-boas-praticas",
+          "order": 6,
+          "file": "exercicios.md",
+          "isExercise": true,
+          "titles": {
+            "pt": "Exercícios",
+            "en": "Exercises",
+            "es": "Ejercicios"
+          }
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "code": "09",
+      "slug": "09-ciberseguranca",
+      "titles": {
+        "pt": "Cibersegurança",
+        "en": "Cybersecurity",
+        "es": "Ciberseguridad"
+      },
+      "hints": {
+        "pt": "Identidade e proteção de dados",
+        "en": "Identity and data protection",
+        "es": "Identidad y protección de datos"
+      },
+      "lessons": [
+        {
+          "id": "09-ciberseguranca/01-fundamentos.md",
+          "moduleIndex": 9,
+          "moduleSlug": "09-ciberseguranca",
+          "order": 0,
+          "file": "01-fundamentos.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Fundamentos de Segurança",
+            "en": "Security fundamentals",
+            "es": "Fundamentos de seguridad"
+          }
+        },
+        {
+          "id": "09-ciberseguranca/02-owasp-top10.md",
+          "moduleIndex": 9,
+          "moduleSlug": "09-ciberseguranca",
+          "order": 1,
+          "file": "02-owasp-top10.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "OWASP Top 10 mapeado para Kof",
+            "en": "OWASP Top 10 in Kof",
+            "es": "OWASP Top 10 en Kof"
+          }
+        },
+        {
+          "id": "09-ciberseguranca/03-crypto-aplicada.md",
+          "moduleIndex": 9,
+          "moduleSlug": "09-ciberseguranca",
+          "order": 2,
+          "file": "03-crypto-aplicada.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Criptografia Aplicada",
+            "en": "Applied cryptography",
+            "es": "Criptografía aplicada"
+          }
+        },
+        {
+          "id": "09-ciberseguranca/04-identidade.md",
+          "moduleIndex": 9,
+          "moduleSlug": "09-ciberseguranca",
+          "order": 3,
+          "file": "04-identidade.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Identidade: Autenticação e Autorização",
+            "en": "Identity, authentication and authorization",
+            "es": "Identidad, autenticación y autorización"
+          }
+        },
+        {
+          "id": "09-ciberseguranca/05-hardening.md",
+          "moduleIndex": 9,
+          "moduleSlug": "09-ciberseguranca",
+          "order": 4,
+          "file": "05-hardening.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Hardening",
+            "en": "Hardening",
+            "es": "Hardening"
+          }
+        },
+        {
+          "id": "09-ciberseguranca/06-secure-coding.md",
+          "moduleIndex": 9,
+          "moduleSlug": "09-ciberseguranca",
+          "order": 5,
+          "file": "06-secure-coding.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Secure Coding",
+            "en": "Secure Coding",
+            "es": "Secure Coding"
+          }
+        },
+        {
+          "id": "09-ciberseguranca/07-pentest.md",
+          "moduleIndex": 9,
+          "moduleSlug": "09-ciberseguranca",
+          "order": 6,
+          "file": "07-pentest.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Pentest: atacando seu próprio código",
+            "en": "Testing your own code",
+            "es": "Pruebas de tu propio código"
+          }
+        },
+        {
+          "id": "09-ciberseguranca/08-auditoria.md",
+          "moduleIndex": 9,
+          "moduleSlug": "09-ciberseguranca",
+          "order": 7,
+          "file": "08-auditoria.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Auditoria",
+            "en": "Auditing",
+            "es": "Auditoría"
+          }
+        },
+        {
+          "id": "09-ciberseguranca/09-labs.md",
+          "moduleIndex": 9,
+          "moduleSlug": "09-ciberseguranca",
+          "order": 8,
+          "file": "09-labs.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Laboratórios (hands-on)",
+            "en": "Hands-on labs",
+            "es": "Laboratorios prácticos"
+          }
+        },
+        {
+          "id": "09-ciberseguranca/exercicios.md",
+          "moduleIndex": 9,
+          "moduleSlug": "09-ciberseguranca",
+          "order": 9,
+          "file": "exercicios.md",
+          "isExercise": true,
+          "titles": {
+            "pt": "Exercícios (consolidado)",
+            "en": "Review exercises",
+            "es": "Ejercicios de repaso"
+          }
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "code": "10",
+      "slug": "10-ciencia-de-dados",
+      "titles": {
+        "pt": "Ciência de dados",
+        "en": "Data science",
+        "es": "Ciencia de datos"
+      },
+      "hints": {
+        "pt": "Estatística e regressão",
+        "en": "Statistics and regression",
+        "es": "Estadística y regresión"
+      },
+      "lessons": [
+        {
+          "id": "10-ciencia-de-dados/01-estatistica.md",
+          "moduleIndex": 10,
+          "moduleSlug": "10-ciencia-de-dados",
+          "order": 0,
+          "file": "01-estatistica.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Estatística Descritiva",
+            "en": "Descriptive statistics",
+            "es": "Estadística descriptiva"
+          }
+        },
+        {
+          "id": "10-ciencia-de-dados/02-correlacao-regressao-knn.md",
+          "moduleIndex": 10,
+          "moduleSlug": "10-ciencia-de-dados",
+          "order": 1,
+          "file": "02-correlacao-regressao-knn.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Aula 2 a 5 — Correlação, Regressão, Normalização, k-NN",
+            "en": "Lessons 2–5 — Correlation, regression, normalization and k-NN",
+            "es": "Lecciones 2–5 — Correlación, regresión, normalización y k-NN"
+          }
+        },
+        {
+          "id": "10-ciencia-de-dados/exercicios.md",
+          "moduleIndex": 10,
+          "moduleSlug": "10-ciencia-de-dados",
+          "order": 2,
+          "file": "exercicios.md",
+          "isExercise": true,
+          "titles": {
+            "pt": "Exercícios",
+            "en": "Exercises",
+            "es": "Ejercicios"
+          }
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "code": "11",
+      "slug": "11-testes-unitarios",
+      "titles": {
+        "pt": "Testes unitários",
+        "en": "Unit testing",
+        "es": "Pruebas unitarias"
+      },
+      "hints": {
+        "pt": "Casos de borda e TDD",
+        "en": "Edge cases and TDD",
+        "es": "Casos extremos y TDD"
+      },
+      "lessons": [
+        {
+          "id": "11-testes-unitarios/01-fundamentos.md",
+          "moduleIndex": 11,
+          "moduleSlug": "11-testes-unitarios",
+          "order": 0,
+          "file": "01-fundamentos.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Fundamentos",
+            "en": "Fundamentals",
+            "es": "Fundamentos"
+          }
+        },
+        {
+          "id": "11-testes-unitarios/02-casos.md",
+          "moduleIndex": 11,
+          "moduleSlug": "11-testes-unitarios",
+          "order": 1,
+          "file": "02-casos.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Casos de borda e valores limite",
+            "en": "Edge cases and boundary values",
+            "es": "Casos extremos y valores límite"
+          }
+        },
+        {
+          "id": "11-testes-unitarios/03-organizacao.md",
+          "moduleIndex": 11,
+          "moduleSlug": "11-testes-unitarios",
+          "order": 2,
+          "file": "03-organizacao.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Organização de suítes",
+            "en": "Organizing test suites",
+            "es": "Organización de suites"
+          }
+        },
+        {
+          "id": "11-testes-unitarios/04-tdd.md",
+          "moduleIndex": 11,
+          "moduleSlug": "11-testes-unitarios",
+          "order": 3,
+          "file": "04-tdd.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "TDD (Red-Green-Refactor)",
+            "en": "TDD (Red-Green-Refactor)",
+            "es": "TDD (Red-Green-Refactor)"
+          }
+        },
+        {
+          "id": "11-testes-unitarios/exercicios.md",
+          "moduleIndex": 11,
+          "moduleSlug": "11-testes-unitarios",
+          "order": 4,
+          "file": "exercicios.md",
+          "isExercise": true,
+          "titles": {
+            "pt": "Exercícios",
+            "en": "Exercises",
+            "es": "Ejercicios"
+          }
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "code": "12",
+      "slug": "12-debugger",
+      "titles": {
+        "pt": "Depuração",
+        "en": "Debugging",
+        "es": "Depuración"
+      },
+      "hints": {
+        "pt": "Diagnóstico de erros",
+        "en": "Diagnosing errors",
+        "es": "Diagnóstico de errores"
+      },
+      "lessons": [
+        {
+          "id": "12-debugger/01-mentalidade.md",
+          "moduleIndex": 12,
+          "moduleSlug": "12-debugger",
+          "order": 0,
+          "file": "01-mentalidade.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Mentalidade de depuração",
+            "en": "Debugging mindset",
+            "es": "Cómo abordar la depuración"
+          }
+        },
+        {
+          "id": "12-debugger/02-cli.md",
+          "moduleIndex": 12,
+          "moduleSlug": "12-debugger",
+          "order": 1,
+          "file": "02-cli.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "kof debug (servidor DAP)",
+            "en": "kof debug (DAP server)",
+            "es": "kof debug (servidor DAP)"
+          }
+        },
+        {
+          "id": "12-debugger/03-runtime.md",
+          "moduleIndex": 12,
+          "moduleSlug": "12-debugger",
+          "order": 2,
+          "file": "03-runtime.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Erros de runtime",
+            "en": "Runtime errors",
+            "es": "Errores de ejecución"
+          }
+        },
+        {
+          "id": "12-debugger/04-ferramentas.md",
+          "moduleIndex": 12,
+          "moduleSlug": "12-debugger",
+          "order": 3,
+          "file": "04-ferramentas.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Ferramentas da plataforma",
+            "en": "Platform tools",
+            "es": "Herramientas de la plataforma"
+          }
+        },
+        {
+          "id": "12-debugger/exercicios.md",
+          "moduleIndex": 12,
+          "moduleSlug": "12-debugger",
+          "order": 4,
+          "file": "exercicios.md",
+          "isExercise": true,
+          "titles": {
+            "pt": "Exercícios",
+            "en": "Exercises",
+            "es": "Ejercicios"
+          }
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "code": "13",
+      "slug": "13-microservicos",
+      "titles": {
+        "pt": "Microsserviços",
+        "en": "Microservices",
+        "es": "Microservicios"
+      },
+      "hints": {
+        "pt": "Comunicação entre serviços",
+        "en": "Service communication",
+        "es": "Comunicación entre servicios"
+      },
+      "lessons": [
+        {
+          "id": "13-microservicos/01-aulas.md",
+          "moduleIndex": 13,
+          "moduleSlug": "13-microservicos",
+          "order": 0,
+          "file": "01-aulas.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Aulas — conceitos e comunicação",
+            "en": "Concepts and communication",
+            "es": "Conceptos y comunicación"
+          }
+        },
+        {
+          "id": "13-microservicos/exercicios.md",
+          "moduleIndex": 13,
+          "moduleSlug": "13-microservicos",
+          "order": 1,
+          "file": "exercicios.md",
+          "isExercise": true,
+          "titles": {
+            "pt": "Exercícios",
+            "en": "Exercises",
+            "es": "Ejercicios"
+          }
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "code": "14",
+      "slug": "14-arquitetura",
+      "titles": {
+        "pt": "Arquitetura",
+        "en": "Architecture",
+        "es": "Arquitectura"
+      },
+      "hints": {
+        "pt": "Camadas e responsabilidades",
+        "en": "Layers and responsibilities",
+        "es": "Capas y responsabilidades"
+      },
+      "lessons": [
+        {
+          "id": "14-arquitetura/01-aulas.md",
+          "moduleIndex": 14,
+          "moduleSlug": "14-arquitetura",
+          "order": 0,
+          "file": "01-aulas.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Aulas",
+            "en": "Lessons",
+            "es": "Lecciones"
+          }
+        },
+        {
+          "id": "14-arquitetura/exercicios.md",
+          "moduleIndex": 14,
+          "moduleSlug": "14-arquitetura",
+          "order": 1,
+          "file": "exercicios.md",
+          "isExercise": true,
+          "titles": {
+            "pt": "Exercícios",
+            "en": "Exercises",
+            "es": "Ejercicios"
+          }
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "code": "15",
+      "slug": "15-devops",
+      "titles": {
+        "pt": "DevOps",
+        "en": "DevOps",
+        "es": "DevOps"
+      },
+      "hints": {
+        "pt": "Build e entrega contínua",
+        "en": "Build and continuous delivery",
+        "es": "Compilación y entrega continua"
+      },
+      "lessons": [
+        {
+          "id": "15-devops/01-aulas.md",
+          "moduleIndex": 15,
+          "moduleSlug": "15-devops",
+          "order": 0,
+          "file": "01-aulas.md",
+          "isExercise": false,
+          "titles": {
+            "pt": "Aulas",
+            "en": "Lessons",
+            "es": "Lecciones"
+          }
+        },
+        {
+          "id": "15-devops/exercicios.md",
+          "moduleIndex": 15,
+          "moduleSlug": "15-devops",
+          "order": 1,
+          "file": "exercicios.md",
+          "isExercise": true,
+          "titles": {
+            "pt": "Exercícios",
+            "en": "Exercises",
+            "es": "Ejercicios"
+          }
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "projetos/01-calculadora.md",
+      "order": 0,
+      "code": "01",
+      "file": "01-calculadora.md",
+      "titles": {
+        "pt": "Calculadora com pilha",
+        "en": "Stack calculator",
+        "es": "Calculadora con pila"
+      }
+    },
+    {
+      "id": "projetos/02-gerenciador-tarefas.md",
+      "order": 1,
+      "code": "02",
+      "file": "02-gerenciador-tarefas.md",
+      "titles": {
+        "pt": "Gerenciador de tarefas",
+        "en": "Task manager",
+        "es": "Gestor de tareas"
+      }
+    },
+    {
+      "id": "projetos/03-api-rest-auth.md",
+      "order": 2,
+      "code": "03",
+      "file": "03-api-rest-auth.md",
+      "titles": {
+        "pt": "API REST autenticada",
+        "en": "Authenticated REST API",
+        "es": "API REST autenticada"
+      }
+    },
+    {
+      "id": "projetos/04-blog-completo.md",
+      "order": 3,
+      "code": "04",
+      "file": "04-blog-completo.md",
+      "titles": {
+        "pt": "Blog com comentários",
+        "en": "Blog with comments",
+        "es": "Blog con comentarios"
+      }
+    },
+    {
+      "id": "projetos/05-monitor-seguranca.md",
+      "order": 4,
+      "code": "05",
+      "file": "05-monitor-seguranca.md",
+      "titles": {
+        "pt": "Monitor de segurança",
+        "en": "Security monitor",
+        "es": "Monitor de seguridad"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dev-dist/
+*.tsbuildinfo
+
+# Local environment secrets (never commit Supabase keys)
+.env
+.env.local
+.env.*.local
+
+# Optional synced upstream course cache (fetched via npm run sync:course)
+public/course/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.log

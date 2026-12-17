@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kof Academy</title>
+    <script>
+      (function () {
+        var target = window.location.pathname + window.location.search + window.location.hash;
+        try {
+          sessionStorage.setItem('kof:spa-redirect', target);
+        } catch (e) {}
+        window.location.replace('/');
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -1,0 +1,184 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './prose.css';
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-synthesis: none;
+    line-height: 1.58;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :root[data-font-scale='large'] body {
+    font-size: 1.125rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    overflow-wrap: break-word;
+    min-width: 0;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  h1 {
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+
+  h2 {
+    letter-spacing: -0.025em;
+    line-height: 1.14;
+  }
+
+  h3,
+  h4 {
+    letter-spacing: -0.015em;
+    line-height: 1.24;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--signal-tint);
+    color: var(--ink);
+  }
+}
+
+.app-container {
+  width: min(var(--container-max), calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Running header / dock bar — quiet translucent paper with single hairline */
+.chrome-bar {
+  background-color: var(--paper-chrome);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .chrome-bar {
+    background-color: var(--paper);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Editorial dividers — two deliberate weights */
+.rule-heavy-top {
+  border-top: 2px solid var(--rule-ink);
+}
+
+.rule-top {
+  border-top: 1px solid var(--rule);
+}
+
+.rule-bottom {
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Well surface (tinted paper, zero drop shadow) */
+.well {
+  background-color: var(--paper-well);
+}
+
+/* Structural framed box — hairline only, never border + heavy shadow together */
+.surface-card {
+  background-color: var(--paper-raised);
+  border: 1px solid var(--rule);
+}
+
+/* Tactile press feedback (instant pointer-down scale) */
+.pressable {
+  transition:
+    transform 120ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.pressable:active {
+  transform: scale(0.975);
+}
+
+/* Interactive row/item hover — pointer-gated color step, no floaty SaaS bounce */
+.row-interactive {
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row-interactive:hover {
+    background-color: var(--paper-well);
+  }
+}
+
+.card-interactive {
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    transform 140ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-interactive:hover {
+    border-color: var(--rule-strong);
+    background-color: var(--paper-well);
+  }
+}
+
+.card-interactive:active {
+  transform: scale(0.99);
+}
+
+/* Subtle disclosure chevron */
+.disclosure-chevron {
+  transition: transform 180ms var(--ease-out);
+}
+
+details[open] > summary .disclosure-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pressable:active,
+  .card-interactive:active {
+    transform: none;
+  }
+}

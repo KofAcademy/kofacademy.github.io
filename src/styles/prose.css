@@ -1,0 +1,174 @@
+.kof-prose {
+  color: var(--ink-2);
+  font-size: 1.02rem;
+  line-height: 1.72;
+  overflow-wrap: anywhere;
+}
+
+.kof-prose > p,
+.kof-prose > ul,
+.kof-prose > ol,
+.kof-prose > blockquote {
+  max-width: 65ch;
+}
+
+.kof-prose h1 {
+  margin-top: 0;
+  margin-bottom: 0.75em;
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+.kof-prose h2 {
+  margin-top: 2em;
+  margin-bottom: 0.55em;
+  padding-top: 0.9em;
+  border-top: 1px solid var(--rule);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.024em;
+  color: var(--ink);
+}
+
+.kof-prose h3 {
+  margin-top: 1.45em;
+  margin-bottom: 0.45em;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.kof-prose p,
+.kof-prose ul,
+.kof-prose ol {
+  margin: 0.85em 0;
+}
+
+.kof-prose ul,
+.kof-prose ol {
+  padding-left: 1.4rem;
+}
+
+.kof-prose ul {
+  list-style: disc;
+}
+
+.kof-prose ol {
+  list-style: decimal;
+}
+
+.kof-prose li + li {
+  margin-top: 0.35em;
+}
+
+.kof-prose a {
+  color: var(--signal);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.kof-prose code {
+  border-radius: var(--radius-xs);
+  background: var(--paper-well);
+  color: var(--ink);
+  padding: 0.12em 0.38em;
+  font-size: 0.88em;
+}
+
+.kof-prose pre {
+  position: relative;
+  margin: 1.35rem 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--bench-rule);
+  background: var(--bench-bg);
+  color: var(--bench-ink);
+  padding: 1.1rem 1.25rem;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.kof-prose pre.has-toolbar {
+  padding-top: 3.1rem;
+}
+
+.kof-prose pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+}
+
+.kof-prose .code-toolbar {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.55rem;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.kof-prose .code-toolbar button {
+  min-height: 30px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--bench-rule);
+  background: var(--bench-bar);
+  color: var(--bench-ink);
+  padding: 0.2rem 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 120ms var(--ease-out),
+    border-color 140ms ease;
+}
+
+.kof-prose .code-toolbar button:hover {
+  border-color: var(--bench-console);
+}
+
+.kof-prose .code-toolbar button:active {
+  transform: scale(0.96);
+}
+
+.kof-prose blockquote {
+  margin: 1.25rem 0;
+  border-left: 3px solid var(--signal);
+  background: var(--paper-well);
+  padding: 0.8rem 1.1rem;
+  color: var(--ink);
+}
+
+.kof-prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.3rem 0;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.kof-prose th,
+.kof-prose td {
+  border-bottom: 1px solid var(--rule);
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+}
+
+.kof-prose th {
+  border-bottom: 2px solid var(--rule-ink);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.kof-prose hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2rem 0;
+}

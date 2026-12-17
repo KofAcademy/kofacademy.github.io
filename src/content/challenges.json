@@ -1,0 +1,416 @@
+[
+  {
+    "index": 0,
+    "exerciseId": "fundamentos-quiz-0",
+    "lessonId": "00-fundamentos/01-introducao.md",
+    "snippet": "main() {\n    println(\"Olá, Kof!\")\n}",
+    "labStarterCode": "main() {\n    println(\"Olá, Kof!\")\n}",
+    "expectedSampleOutput": "Olá, Kof!",
+    "answerIndex": 0,
+    "goal": {
+      "pt": "Exibir sua primeira mensagem",
+      "en": "Display your first message",
+      "es": "Muestra tu primer mensaje"
+    },
+    "concept": {
+      "pt": "O programa começa em main. A função println escreve uma linha no console. As aspas delimitam o texto.",
+      "en": "Execution begins in main. The println function writes a line to the console. Quotation marks delimit the text.",
+      "es": "El programa comienza en main. La función println escribe una línea en la consola. Las comillas delimitan el texto."
+    },
+    "question": {
+      "pt": "O que aparece no console?",
+      "en": "What appears in the console?",
+      "es": "¿Qué aparece en la consola?"
+    },
+    "options": {
+      "pt": [
+        "Olá, Kof!",
+        "\"Olá, Kof!\"",
+        "main()"
+      ],
+      "en": [
+        "Olá, Kof!",
+        "\"Olá, Kof!\"",
+        "main()"
+      ],
+      "es": [
+        "Olá, Kof!",
+        "\"Olá, Kof!\"",
+        "main()"
+      ]
+    },
+    "explanation": {
+      "pt": "As aspas indicam onde o texto começa e termina. Elas não fazem parte da mensagem.",
+      "en": "Quotation marks mark the start and end of the text. They are not part of the message.",
+      "es": "Las comillas señalan el inicio y el final del texto. No forman parte del mensaje."
+    }
+  },
+  {
+    "index": 1,
+    "exerciseId": "fundamentos-quiz-1",
+    "lessonId": "00-fundamentos/02-sintaxe-e-tipos.md",
+    "snippet": "Bool positivo(Int x) = x > 0",
+    "labStarterCode": "Bool positivo(Int x) = x > 0\nmain() {\n    println(positivo(0))\n}",
+    "expectedSampleOutput": "false",
+    "answerIndex": 2,
+    "goal": {
+      "pt": "Reconhecer um valor lógico",
+      "en": "Identify a Boolean value",
+      "es": "Identifica un valor lógico"
+    },
+    "concept": {
+      "pt": "Uma expressão de comparação produz um valor do tipo Bool. Leia o sinal > como “maior que”.",
+      "en": "A comparison produces a Bool value. Read > as “greater than”.",
+      "es": "Una comparación produce un valor de tipo Bool. Lee el signo > como «mayor que»."
+    },
+    "question": {
+      "pt": "Qual é o resultado de positivo(0)?",
+      "en": "What does positivo(0) return?",
+      "es": "¿Qué devuelve positivo(0)?"
+    },
+    "options": {
+      "pt": [
+        "0",
+        "true",
+        "false"
+      ],
+      "en": [
+        "0",
+        "true",
+        "false"
+      ],
+      "es": [
+        "0",
+        "true",
+        "false"
+      ]
+    },
+    "explanation": {
+      "pt": "Zero é igual a zero. A comparação só seria verdadeira para um número maior que zero.",
+      "en": "Zero equals zero. Only a positive number makes this comparison true.",
+      "es": "Cero es igual a cero. La comparación solo es verdadera para números positivos."
+    }
+  },
+  {
+    "index": 2,
+    "exerciseId": "fundamentos-quiz-2",
+    "lessonId": "00-fundamentos/03-controle-de-fluxo.md",
+    "snippet": "var x = 5\nif (x > 5) {\n    println(\"Acima\")\n} else {\n    println(\"Dentro\")\n}",
+    "labStarterCode": "main() {\n    var x = 5\n    if (x > 5) {\n        println(\"Acima\")\n    } else {\n        println(\"Dentro\")\n    }\n}",
+    "expectedSampleOutput": "Dentro",
+    "answerIndex": 1,
+    "goal": {
+      "pt": "Escolher um caminho com if",
+      "en": "Choose a path with if",
+      "es": "Elige una ruta con if"
+    },
+    "concept": {
+      "pt": "O bloco if roda quando a condição é verdadeira. Caso contrário, o programa segue pelo else.",
+      "en": "The if block runs when its condition is true. Otherwise, the program runs the else block.",
+      "es": "El bloque if se ejecuta cuando la condición es verdadera. En caso contrario, se ejecuta el bloque else."
+    },
+    "question": {
+      "pt": "Qual mensagem será impressa?",
+      "en": "Which message is printed?",
+      "es": "¿Qué mensaje se imprime?"
+    },
+    "options": {
+      "pt": [
+        "Acima",
+        "Dentro",
+        "As duas"
+      ],
+      "en": [
+        "Acima",
+        "Dentro",
+        "Both"
+      ],
+      "es": [
+        "Acima",
+        "Dentro",
+        "Ambos"
+      ]
+    },
+    "explanation": {
+      "pt": "Como 5 não é maior que 5, somente o bloco else é executado.",
+      "en": "Five is not greater than five, so only the else block runs.",
+      "es": "Cinco no es mayor que cinco, así que solo se ejecuta el bloque else."
+    }
+  },
+  {
+    "index": 3,
+    "exerciseId": "fundamentos-quiz-3",
+    "lessonId": "00-fundamentos/04-funcoes-e-lambdas.md",
+    "snippet": "Int soma(Int a, Int b) {\n    return a + b\n}\nprintln(soma(2, 3))",
+    "labStarterCode": "Int soma(Int a, Int b) {\n    return a + b\n}\nmain() {\n    println(soma(2, 3))\n}",
+    "expectedSampleOutput": "5",
+    "answerIndex": 2,
+    "goal": {
+      "pt": "Reutilizar uma função",
+      "en": "Reuse a function",
+      "es": "Reutiliza una función"
+    },
+    "concept": {
+      "pt": "Os parâmetros recebem os valores na ordem da chamada. return devolve o resultado ao ponto de chamada.",
+      "en": "Parameters receive values in the order they appear in the call. The return statement sends the result back to the caller.",
+      "es": "Los parámetros reciben los valores en el orden de la llamada. La instrucción return devuelve el resultado al punto de llamada."
+    },
+    "question": {
+      "pt": "Que valor chega ao println?",
+      "en": "Which value is passed to println?",
+      "es": "¿Qué valor recibe println?"
+    },
+    "options": {
+      "pt": [
+        "23",
+        "2",
+        "5"
+      ],
+      "en": [
+        "23",
+        "2",
+        "5"
+      ],
+      "es": [
+        "23",
+        "2",
+        "5"
+      ]
+    },
+    "explanation": {
+      "pt": "Os dois argumentos são inteiros. A função soma os valores e devolve 5.",
+      "en": "Both arguments are integers. The function adds them and returns 5.",
+      "es": "Ambos argumentos son enteros. La función los suma y devuelve 5."
+    }
+  },
+  {
+    "index": 4,
+    "exerciseId": "fundamentos-quiz-4",
+    "lessonId": "00-fundamentos/05-classes-records.md",
+    "snippet": "class User {\n    String name\n    Int age\n}",
+    "labStarterCode": "record User(String name, Int age)\nmain() {\n    var pessoa = User(\"Ana\", 21)\n    println(pessoa.age())\n}",
+    "expectedSampleOutput": "21",
+    "answerIndex": 0,
+    "goal": {
+      "pt": "Modelar dados com uma classe",
+      "en": "Model data with a class",
+      "es": "Modela datos con una clase"
+    },
+    "concept": {
+      "pt": "Uma classe descreve os campos que cada objeto terá. Escolha o tipo de cada campo de acordo com os dados que ele guarda.",
+      "en": "A class describes the fields each object will have. Choose a type for each field based on what it stores.",
+      "es": "Una clase describe los campos de cada objeto. Elige el tipo de cada campo según los datos que almacena."
+    },
+    "question": {
+      "pt": "Qual campo foi declarado como inteiro?",
+      "en": "Which field is declared as an integer?",
+      "es": "¿Qué campo se declaró como entero?"
+    },
+    "options": {
+      "pt": [
+        "age",
+        "User",
+        "name"
+      ],
+      "en": [
+        "age",
+        "User",
+        "name"
+      ],
+      "es": [
+        "age",
+        "User",
+        "name"
+      ]
+    },
+    "explanation": {
+      "pt": "Int é o tipo de age. User é o nome da classe e name guarda texto.",
+      "en": "Int is the type of age. User names the class, and name stores text.",
+      "es": "Int es el tipo de age. User es el nombre de la clase y name almacena texto."
+    }
+  },
+  {
+    "index": 5,
+    "exerciseId": "fundamentos-quiz-5",
+    "lessonId": "00-fundamentos/06-colecoes.md",
+    "snippet": "var valores = listOf(8, 12, 15)\nprintln(valores.get(1))",
+    "labStarterCode": "main() {\n    var valores = listOf(8, 12, 15)\n    println(valores.get(1))\n}",
+    "expectedSampleOutput": "12",
+    "answerIndex": 1,
+    "goal": {
+      "pt": "Localizar um item na lista",
+      "en": "Find an item in a list",
+      "es": "Busca un elemento en una lista"
+    },
+    "concept": {
+      "pt": "Os índices começam em zero. get recebe a posição do item desejado.",
+      "en": "Indices start at zero. Pass the position of the item you want to get.",
+      "es": "Los índices empiezan en cero. La función get recibe la posición del elemento deseado."
+    },
+    "question": {
+      "pt": "Qual valor será exibido?",
+      "en": "Which value is displayed?",
+      "es": "¿Qué valor se muestra?"
+    },
+    "options": {
+      "pt": [
+        "8",
+        "12",
+        "15"
+      ],
+      "en": [
+        "8",
+        "12",
+        "15"
+      ],
+      "es": [
+        "8",
+        "12",
+        "15"
+      ]
+    },
+    "explanation": {
+      "pt": "O índice 0 aponta para 8. O índice 1 aponta para o segundo elemento, 12.",
+      "en": "Index 0 points to 8. Index 1 points to the second element, 12.",
+      "es": "El índice 0 apunta a 8. El índice 1 apunta al segundo elemento, 12."
+    }
+  },
+  {
+    "index": 6,
+    "exerciseId": "fundamentos-quiz-6",
+    "lessonId": "00-fundamentos/07-erros.md",
+    "snippet": "if (idade < 0) {\n    throw \"Idade inválida\"\n}",
+    "labStarterCode": "main() {\n    var idade = -1\n    try {\n        if (idade < 0) {\n            throw \"Idade inválida\"\n        }\n        println(\"Idade válida\")\n    } catch (String erro) {\n        println(erro)\n    }\n}",
+    "expectedSampleOutput": "Idade inválida",
+    "answerIndex": 2,
+    "goal": {
+      "pt": "Sinalizar um erro",
+      "en": "Signal an error",
+      "es": "Señala un error"
+    },
+    "concept": {
+      "pt": "Use throw para interromper o fluxo normal e sinalizar uma situação excepcional.",
+      "en": "Use throw to interrupt normal execution and signal an exceptional situation.",
+      "es": "Usa throw para interrumpir el flujo normal y señalar una situación excepcional."
+    },
+    "question": {
+      "pt": "Qual valor dispara o erro?",
+      "en": "Which value triggers the error?",
+      "es": "¿Qué valor provoca el error?"
+    },
+    "options": {
+      "pt": [
+        "0",
+        "18",
+        "-1"
+      ],
+      "en": [
+        "0",
+        "18",
+        "-1"
+      ],
+      "es": [
+        "0",
+        "18",
+        "-1"
+      ]
+    },
+    "explanation": {
+      "pt": "A condição exige um valor negativo. Com -1, o programa lança a exceção.",
+      "en": "The condition requires a negative value. With -1, the program throws an exception.",
+      "es": "La condición requiere un número negativo. Con -1, el programa lanza una excepción."
+    }
+  },
+  {
+    "index": 7,
+    "exerciseId": "fundamentos-quiz-7",
+    "lessonId": "00-fundamentos/08-json-io.md",
+    "snippet": "var dados = listOf(1, 2, 3)\nprintln(json.encode(dados))",
+    "labStarterCode": "main() {\n    var dados = listOf(1, 2, 3)\n    println(json.encode(dados))\n}",
+    "expectedSampleOutput": "[1,2,3]",
+    "answerIndex": 0,
+    "goal": {
+      "pt": "Converter uma lista em JSON",
+      "en": "Convert a list to JSON",
+      "es": "Convierte una lista en JSON"
+    },
+    "concept": {
+      "pt": "A codificação transforma dados em texto para armazenamento ou envio. Uma lista vira um array JSON.",
+      "en": "Encoding turns data into text for storage or transmission. A list becomes a JSON array.",
+      "es": "La codificación transforma los datos en texto para guardarlos o enviarlos. Una lista se convierte en un arreglo JSON."
+    },
+    "question": {
+      "pt": "Qual é a estrutura do resultado?",
+      "en": "What does the result look like?",
+      "es": "¿Qué estructura tiene el resultado?"
+    },
+    "options": {
+      "pt": [
+        "[1,2,3]",
+        "{\"total\":3}",
+        "6"
+      ],
+      "en": [
+        "[1,2,3]",
+        "{\"total\":3}",
+        "6"
+      ],
+      "es": [
+        "[1,2,3]",
+        "{\"total\":3}",
+        "6"
+      ]
+    },
+    "explanation": {
+      "pt": "Os colchetes representam um array. A codificação mantém a ordem dos três números.",
+      "en": "Square brackets represent an array. Encoding preserves the order of the three numbers.",
+      "es": "Los corchetes representan un arreglo. La codificación conserva el orden de los tres números."
+    }
+  },
+  {
+    "index": 8,
+    "exerciseId": "fundamentos-quiz-8",
+    "lessonId": "00-fundamentos/exercicios.md",
+    "snippet": "Bool passou(Int n) = n >= 7\nvar notas = listOf(5, 7, 9)\nif (passou(notas.get(1))) {\n    println(\"Aprovado\")\n}",
+    "labStarterCode": "Bool passou(Int n) = n >= 7\nmain() {\n    var notas = listOf(5, 7, 9)\n    if (passou(notas.get(1))) {\n        println(\"Aprovado\")\n    }\n}",
+    "expectedSampleOutput": "Aprovado",
+    "answerIndex": 1,
+    "goal": {
+      "pt": "Combinar lista, função e condição",
+      "en": "Combine a list, a function and a condition",
+      "es": "Combina una lista, una función y una condición"
+    },
+    "concept": {
+      "pt": "Faça o percurso dos dados. Primeiro localize o item, depois substitua o parâmetro da função e avalie a comparação.",
+      "en": "Trace the data. Find the item, substitute its value for the parameter and evaluate the comparison.",
+      "es": "Sigue los datos. Busca el elemento, sustituye el parámetro por su valor y evalúa la comparación."
+    },
+    "question": {
+      "pt": "O que acontece ao executar esse trecho?",
+      "en": "What happens when you run this snippet?",
+      "es": "¿Qué ocurre al ejecutar este fragmento?"
+    },
+    "options": {
+      "pt": [
+        "Nada é impresso",
+        "Aparece Aprovado",
+        "O índice é inválido"
+      ],
+      "en": [
+        "Nothing is printed",
+        "It prints Aprovado",
+        "The index is invalid"
+      ],
+      "es": [
+        "No se imprime nada",
+        "Se imprime Aprovado",
+        "El índice no es válido"
+      ]
+    },
+    "explanation": {
+      "pt": "O segundo item é 7. O operador >= inclui a igualdade, então a condição é verdadeira.",
+      "en": "The second item is 7. The >= operator includes equality, so the condition is true.",
+      "es": "El segundo elemento es 7. El operador >= incluye la igualdad, así que la condición es verdadera."
+    }
+  }
+]
