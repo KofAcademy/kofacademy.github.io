@@ -10,7 +10,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "sync:course": "node scripts/sync-course.mjs"
+    "sync:course": "node scripts/sync-course.mjs",
+    "kof:install": "powershell -ExecutionPolicy Bypass -File scripts/install-kof.ps1",
+    "kof:local": "powershell -ExecutionPolicy Bypass -File scripts/start-local-kof.ps1"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.4",

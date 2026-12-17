@@ -10,14 +10,22 @@ import {
 import type { ExecutionEngine } from '@/core/execution/ExecutionEngine';
 import { KofLocalEngine } from '@/core/execution/KofLocalEngine';
 import { WebWorkerKofEngine } from '@/core/execution/WebWorkerKofEngine';
+import { KofLocalStorageAdapter } from '@/core/storage/KofLocalStorageAdapter';
 import { LocalStorageAdapter } from '@/core/storage/LocalStorageAdapter';
 import type { StorageAdapter } from '@/core/storage/StorageAdapter';
 import type { StudySnapshot } from '@/core/types';
+
+export interface LocalRuntimeInfo {
+  baseUrl: string;
+  compiler: string;
+  database: string;
+}
 
 interface PlatformContextValue {
   storage: StorageAdapter;
   engine: ExecutionEngine;
   snapshot: StudySnapshot;
+  localRuntime: LocalRuntimeInfo | null;
   refreshSnapshot: () => Promise<void>;
   importBackup: (incoming: StudySnapshot) => Promise<StudySnapshot>;
   resetLocalData: () => Promise<void>;
@@ -35,18 +43,79 @@ const EMPTY_SNAPSHOT: StudySnapshot = {
   lastLessonId: null,
 };
 
-function createExecutionEngine(): ExecutionEngine {
-  const localApi = import.meta.env.VITE_KOF_LOCAL_API?.trim();
-  if (localApi) {
-    return new KofLocalEngine(localApi);
+async function probeLocalKofServer(): Promise<LocalRuntimeInfo | null> {
+  const explicitUrl = import.meta.env.VITE_KOF_LOCAL_API?.trim();
+  const candidates: string[] = [];
+
+  if (explicitUrl) {
+    candidates.push(explicitUrl.replace(/\/$/, ''));
   }
-  return new WebWorkerKofEngine();
+
+  // Auto-detect when served directly by server/academy.kf on localhost/127.0.0.1
+  if (
+    typeof window !== 'undefined' &&
+    (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')
+  ) {
+    candidates.push('');
+    if (window.location.port !== '4321') {
+      candidates.push('http://127.0.0.1:4321');
+    }
+  }
+
+  for (const base of candidates) {
+    try {
+      const res = await fetch(`${base}/api/health`, {
+        signal: AbortSignal.timeout(1_200),
+      });
+      if (!res.ok) continue;
+      const json = (await res.json()) as {
+        ok?: boolean;
+        runtime?: string;
+        compiler?: string;
+        database?: string;
+      };
+      if (json.ok && json.runtime === 'kof-local') {
+        return {
+          baseUrl: base,
+          compiler: json.compiler ?? 'kof',
+          database: json.database ?? 'sqlite',
+        };
+      }
+    } catch {
+      // Not running on this candidate
+    }
+  }
+
+  return null;
 }
 
 export function PlatformProvider({ children }: { children: ReactNode }) {
-  const storage = useMemo<StorageAdapter>(() => new LocalStorageAdapter(), []);
-  const engine = useMemo<ExecutionEngine>(() => createExecutionEngine(), []);
+  const [localRuntime, setLocalRuntime] = useState<LocalRuntimeInfo | null>(null);
+
+  const storage = useMemo<StorageAdapter>(
+    () =>
+      localRuntime ? new KofLocalStorageAdapter(localRuntime.baseUrl) : new LocalStorageAdapter(),
+    [localRuntime],
+  );
+
+  const engine = useMemo<ExecutionEngine>(
+    () => (localRuntime ? new KofLocalEngine(localRuntime.baseUrl) : new WebWorkerKofEngine()),
+    [localRuntime],
+  );
+
   const [snapshot, setSnapshot] = useState<StudySnapshot>(EMPTY_SNAPSHOT);
+
+  useEffect(() => {
+    let active = true;
+    void probeLocalKofServer().then((info) => {
+      if (active && info) {
+        setLocalRuntime(info);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const refreshSnapshot = useCallback(async () => {
     const next = await storage.getSnapshot();
@@ -73,8 +142,16 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
   }, [refreshSnapshot, engine]);
 
   const value = useMemo<PlatformContextValue>(
-    () => ({ storage, engine, snapshot, refreshSnapshot, importBackup, resetLocalData }),
-    [storage, engine, snapshot, refreshSnapshot, importBackup, resetLocalData],
+    () => ({
+      storage,
+      engine,
+      snapshot,
+      localRuntime,
+      refreshSnapshot,
+      importBackup,
+      resetLocalData,
+    }),
+    [storage, engine, snapshot, localRuntime, refreshSnapshot, importBackup, resetLocalData],
   );
 
   return <PlatformContext.Provider value={value}>{children}</PlatformContext.Provider>;

@@ -7,7 +7,7 @@ import { parseBackupJson } from '@/core/storage/LocalStorageAdapter';
 
 export function DataPage() {
   const { locale, messages } = useLocale();
-  const { engine, snapshot, importBackup, resetLocalData } = usePlatform();
+  const { engine, snapshot, localRuntime, importBackup, resetLocalData } = usePlatform();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [feedback, setFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
 
@@ -234,6 +234,15 @@ export function DataPage() {
             <p className="m-0 max-w-[60ch] text-sm text-[var(--ink-2)]">
               {engine.mode === 'kof-local' ? copy.runtimeLocalDesc : copy.runtimeWebDesc}
             </p>
+            {localRuntime ? (
+              <p className="m-0 font-mono text-xs text-[var(--signal)]">
+                {localRuntime.compiler} · {localRuntime.database}
+              </p>
+            ) : (
+              <p className="m-0 font-mono text-xs text-[var(--ink-muted)]">
+                npm run kof:install &amp;&amp; npm run kof:local
+              </p>
+            )}
           </section>
 
           <section className="space-y-3 border-t border-[var(--rule)] pt-6">

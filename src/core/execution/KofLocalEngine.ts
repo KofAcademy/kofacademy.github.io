@@ -8,8 +8,8 @@ import type {
 import type { ExecutionEngine } from './ExecutionEngine';
 
 /**
- * Adapter para o servidor local escrito em Kof (Fase 4 — web.app() + kof.db + kof.io).
- * Escuta estritamente em 127.0.0.1 para executar código no compilador Kof real.
+ * Adapter para o servidor local escrito em Kof (`server/academy.kf`).
+ * Executa código no compilador Kof real (JVM / SQLite / kof.io / web.app).
  */
 export class KofLocalEngine implements ExecutionEngine {
   readonly mode = 'kof-local' as const;
@@ -38,11 +38,20 @@ export class KofLocalEngine implements ExecutionEngine {
     this.abortController = controller;
     const startedAt = performance.now();
 
+    if (!request.code.trim()) {
+      return {
+        ok: false,
+        output: '',
+        error: 'EMPTY_SOURCE',
+        durationMs: 0,
+      };
+    }
+
     try {
       const response = await fetch(`${this.baseUrl}/api/kof/run`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(request),
+        body: JSON.stringify({ code: request.code }),
         signal: controller.signal,
       });
 
@@ -55,7 +64,18 @@ export class KofLocalEngine implements ExecutionEngine {
         };
       }
 
-      return (await response.json()) as ExecutionResult;
+      const payload = (await response.json()) as Partial<ExecutionResult>;
+      const normalizedOutput = (payload.output ?? '').replace(/\r\n/g, '\n');
+      const normalizedError = payload.error ? payload.error.replace(/\r\n/g, '\n') : undefined;
+      return {
+        ok: Boolean(payload.ok),
+        output: normalizedOutput,
+        error: normalizedError,
+        durationMs:
+          typeof payload.durationMs === 'number' && payload.durationMs > 0
+            ? payload.durationMs
+            : Math.round(performance.now() - startedAt),
+      };
     } catch {
       return {
         ok: false,
@@ -69,19 +89,55 @@ export class KofLocalEngine implements ExecutionEngine {
   }
 
   async runTests(code: string, tests: CodeTestCase[]): Promise<CodeTestResult[]> {
-    const response = await fetch(`${this.baseUrl}/api/kof/test`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ code, tests }),
-    });
-    if (!response.ok) {
-      return tests.map((tc) => ({
+    const result = await this.run({ code });
+    const normalizedOut = result.output.trim();
+
+    return tests.map((tc) => {
+      if (tc.expectError) {
+        const passed = !result.ok;
+        return {
+          testId: tc.id,
+          label: tc.label,
+          passed,
+          details: passed ? 'Erro esperado capturado.' : 'Era esperado um erro na execução.',
+        };
+      }
+      if (!result.ok) {
+        return {
+          testId: tc.id,
+          label: tc.label,
+          passed: false,
+          details: result.error ?? 'Falha na execução.',
+        };
+      }
+      if (tc.expectedStdoutExact !== undefined) {
+        const passed = normalizedOut === tc.expectedStdoutExact.trim();
+        return {
+          testId: tc.id,
+          label: tc.label,
+          passed,
+          details: passed
+            ? 'Saída exata validada pelo compilador Kof.'
+            : `Esperado "${tc.expectedStdoutExact.trim()}", obtido "${normalizedOut}".`,
+        };
+      }
+      if (tc.expectedStdoutContains !== undefined) {
+        const passed = normalizedOut.includes(tc.expectedStdoutContains);
+        return {
+          testId: tc.id,
+          label: tc.label,
+          passed,
+          details: passed
+            ? 'Saída validada pelo compilador Kof.'
+            : `A saída deveria conter "${tc.expectedStdoutContains}".`,
+        };
+      }
+      return {
         testId: tc.id,
         label: tc.label,
-        passed: false,
-        details: `HTTP ${response.status}`,
-      }));
-    }
-    return (await response.json()) as CodeTestResult[];
+        passed: result.ok,
+        details: 'Executado com sucesso no compilador Kof.',
+      };
+    });
   }
 }

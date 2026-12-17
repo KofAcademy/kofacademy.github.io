@@ -30,6 +30,20 @@ npm run dev
 | `npm run typecheck` | Valida a tipagem TypeScript sem emitir arquivos |
 | `npm run build` | Gera o build de produção + Service Worker PWA em `dist/` |
 | `npm run sync:course` | Sincroniza localmente os arquivos `.md` e `.kf` do curso original para `public/course/` (opcional; sem ele o app busca direto no GitHub) |
+| `npm run kof:install` | Instala a distribuição oficial do compilador **Kof** no Windows (`~/.kof`) |
+| `npm run kof:local` | Sobe o servidor local escrito em Kof (`server/academy.kf`) em `http://127.0.0.1:4321` com compilador Kof real + SQLite |
+
+## Modo Local em Kof (Compilador Real + SQLite)
+
+Além de rodar no GitHub Pages (`kofacademy.github.io`), a Kof Academy inclui um backend opcional escrito **100% em Kof** ([`server/academy.kf`](server/academy.kf)) usando `web.app()`, `kof.db` (SQLite), `kof.io` e `kof.shell`:
+
+```powershell
+# Windows: instala o compilador Kof e sobe a plataforma em http://127.0.0.1:4321
+npm run kof:install
+npm run kof:local
+```
+
+Quando aberto via `http://127.0.0.1:4321` (ou enquanto o servidor local estiver rodando junto ao `npm run dev`), o frontend detecta `/api/health` automaticamente, troca o interpretador do navegador pelo **compilador Kof real** e persiste todo o progresso em `server/data/academy.db`. Veja detalhes de Linux/macOS em [`server/README.md`](server/README.md).
 
 ## Publicação no GitHub Pages
 

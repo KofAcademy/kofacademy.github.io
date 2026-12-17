@@ -16,7 +16,7 @@ const FREE_SCRATCHPAD_CODE = `main() {
 
 export function LabPage() {
   const { locale } = useLocale();
-  const { engine } = usePlatform();
+  const { localRuntime } = usePlatform();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const rawSample = searchParams.get('sample') ?? '0';
@@ -156,7 +156,9 @@ export function LabPage() {
       <div className="flex items-start gap-2.5 border-t border-[var(--rule)] pt-4 text-xs text-[var(--ink-muted)]">
         <Cpu className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal)]" aria-hidden="true" />
         <p className="m-0">
-          {engine.mode === 'kof-local' ? copy.runtimeLocalNote : copy.runtimeWebNote}
+          {localRuntime
+            ? `${copy.runtimeLocalNote} (${localRuntime.compiler} · ${localRuntime.database})`
+            : copy.runtimeWebNote}
         </p>
       </div>
     </div>

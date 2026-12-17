@@ -1,0 +1,200 @@
+// Kof Academy — Servidor Local escrito em Kof
+// Usa web.app() (HTTP + arquivos estáticos), kof.db (SQLite), kof.io (File/Directory) e kof.shell (compilador Kof real).
+
+import kof.shell
+
+record RunRequest(String code)
+record RunResponse(Bool ok, String output, String error, Int durationMs)
+record StateRow(String snapshot_json)
+
+Bool isAllowedOrigin(String? origin) {
+    if (origin == null || origin == "") {
+        return true
+    }
+    return origin == "http://127.0.0.1:4321"
+        || origin == "http://localhost:4321"
+        || origin == "http://127.0.0.1:5173"
+        || origin == "http://localhost:5173"
+        || origin == "https://kofacademy.github.io"
+}
+
+main() {
+    var port = config.int("server.port", 4321)
+    var kofBin = config.str("kof.bin", "kof")
+    var dbUrl = config.str("database.url", "sqlite:server/data/academy.db")
+    var staticDir = config.str("static.dir", "dist")
+
+    Directory("server/data").createDirectories()
+    Directory("server/tmp").createDirectories()
+
+    var conn = db.connect(dbUrl)
+    db.execute(
+        conn,
+        "create table if not exists academy_state (id text primary key, snapshot_json text not null, updated_at text not null)"
+    )
+    db.execute(
+        conn,
+        "create table if not exists run_history (id integer primary key autoincrement, ok integer not null, exit_code integer not null)"
+    )
+
+    var verResult = shell.run(kofBin, listOf("version"))
+    var compilerVersion = "kof"
+    if (shell.ok(verResult)) {
+        compilerVersion = verResult.stdout.trim()
+    }
+
+    var app = web.app()
+
+    // Middleware: restringe origens a localhost e kofacademy.github.io
+    app.use {
+        var origin = header("origin")
+        if (!isAllowedOrigin(origin)) {
+            return status(403, "{\"error\":\"origin_not_allowed\"}")
+        }
+        if (origin != null && origin != "") {
+            headerSet("Access-Control-Allow-Origin", origin)
+            headerSet("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
+            headerSet("Access-Control-Allow-Headers", "Content-Type")
+        }
+        if (method() == "OPTIONS") {
+            return status(204, "")
+        }
+        return null
+    }
+
+    // Diagnóstico e autodetecção do runtime local pelo frontend
+    app.get("/api/health") {
+        headerSet("Content-Type", "application/json")
+        return "{\"ok\":true,\"runtime\":\"kof-local\",\"compiler\":"
+            + json.encode(compilerVersion)
+            + ",\"database\":"
+            + json.encode(dbUrl)
+            + "}"
+    }
+
+    // Leitura do progresso salvo no SQLite via kof.db
+    app.get("/api/storage/snapshot") {
+        headerSet("Content-Type", "application/json")
+        var rows = db.query<StateRow>(
+            conn,
+            "select snapshot_json from academy_state where id = ?",
+            "default"
+        )
+        if (rows.size == 0) {
+            return "{}"
+        }
+        return rows.get(0).snapshot_json
+    }
+
+    // Persistência do progresso no SQLite via kof.db
+    app.put("/api/storage/snapshot") {
+        headerSet("Content-Type", "application/json")
+        var payload = body()
+        if (payload == null || payload == "") {
+            return status(400, "{\"ok\":false,\"error\":\"empty_body\"}")
+        }
+        db.execute(
+            conn,
+            "insert into academy_state(id, snapshot_json, updated_at) values (?, ?, datetime('now')) on conflict(id) do update set snapshot_json = excluded.snapshot_json, updated_at = datetime('now')",
+            "default",
+            payload
+        )
+        return "{\"ok\":true}"
+    }
+
+    // Limpeza do progresso no SQLite
+    app.delete("/api/storage/snapshot") {
+        headerSet("Content-Type", "application/json")
+        db.execute(conn, "delete from academy_state where id = ?", "default")
+        return "{\"ok\":true}"
+    }
+
+    // Execução real no compilador Kof via kof.io + kof.shell
+    app.post("/api/kof/run") {
+        headerSet("Content-Type", "application/json")
+        var req = json.decode<RunRequest>(body())
+        var snippetPath = "server/tmp/snippet.kf"
+        File(snippetPath).writeText(req.code)
+
+        var res = shell.run(kofBin, listOf("run", snippetPath))
+        var ok = shell.ok(res)
+
+        if (ok) {
+            db.execute(conn, "insert into run_history(ok, exit_code) values (?, ?)", 1, res.exitCode)
+            return json.encode(RunResponse(true, res.stdout, "", 0))
+        }
+
+        db.execute(conn, "insert into run_history(ok, exit_code) values (?, ?)", 0, res.exitCode)
+        var errMsg = res.stderr
+        if (errMsg == null || errMsg == "") {
+            errMsg = res.stdout
+        }
+        return json.encode(RunResponse(false, res.stdout, errMsg, 0))
+    }
+
+    // Serve o build estático da Kof Academy (dist/) e fallback SPA
+    if (Directory(staticDir).exists()) {
+        app.serveDir("/", staticDir)
+
+        var indexPath = staticDir + "/index.html"
+        app.get("/") {
+            headerSet("Content-Type", "text/html; charset=utf-8")
+            return File(indexPath).readText()
+        }
+        app.get("/curso") {
+            headerSet("Content-Type", "text/html; charset=utf-8")
+            return File(indexPath).readText()
+        }
+        app.get("/curso/:mod") {
+            headerSet("Content-Type", "text/html; charset=utf-8")
+            return File(indexPath).readText()
+        }
+        app.get("/curso/:mod/:lesson") {
+            headerSet("Content-Type", "text/html; charset=utf-8")
+            return File(indexPath).readText()
+        }
+        app.get("/projetos") {
+            headerSet("Content-Type", "text/html; charset=utf-8")
+            return File(indexPath).readText()
+        }
+        app.get("/projetos/:mod") {
+            headerSet("Content-Type", "text/html; charset=utf-8")
+            return File(indexPath).readText()
+        }
+        app.get("/projetos/:mod/:lesson") {
+            headerSet("Content-Type", "text/html; charset=utf-8")
+            return File(indexPath).readText()
+        }
+        app.get("/lab") {
+            headerSet("Content-Type", "text/html; charset=utf-8")
+            return File(indexPath).readText()
+        }
+        app.get("/progresso") {
+            headerSet("Content-Type", "text/html; charset=utf-8")
+            return File(indexPath).readText()
+        }
+        app.get("/caderno") {
+            headerSet("Content-Type", "text/html; charset=utf-8")
+            return File(indexPath).readText()
+        }
+        app.get("/dados") {
+            headerSet("Content-Type", "text/html; charset=utf-8")
+            return File(indexPath).readText()
+        }
+        app.get("/conta") {
+            headerSet("Content-Type", "text/html; charset=utf-8")
+            return File(indexPath).readText()
+        }
+        app.get("/creditos") {
+            headerSet("Content-Type", "text/html; charset=utf-8")
+            return File(indexPath).readText()
+        }
+    }
+
+    println("Kof Academy Local Server em http://127.0.0.1:" + port)
+    println("Compilador: " + compilerVersion + " | Banco: " + dbUrl)
+
+    app.listen(port)
+    app.close()
+    db.close(conn)
+}

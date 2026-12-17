@@ -15,6 +15,10 @@ dev-dist/
 # Optional synced upstream course cache (fetched via npm run sync:course)
 public/course/
 
+# Local Kof server runtime data & temporary snippets
+server/data/
+server/tmp/
+
 # Editor / OS
 .DS_Store
 Thumbs.db
